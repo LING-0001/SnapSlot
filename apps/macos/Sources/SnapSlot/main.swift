@@ -1414,10 +1414,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
                         let event=NSEvent.mouseEvent(with:.mouseMoved,location:point,modifierFlags:[],timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:trayPanel!.windowNumber,context:nil,eventNumber:index,clickCount:0,pressure:0)!
                         trayWeb.mouseMoved(with:event)
                         try await Task.sleep(nanoseconds:80_000_000)
-                        let selected=try await trayWeb.evaluateJavaScript("(()=>{const rows=document.querySelectorAll('.native-menu button'),row=rows[\(index)],style=getComputedStyle(row);return document.querySelectorAll('.native-menu .host-hover').length===1 && row.classList.contains('host-hover') && style.backgroundColor==='rgb(242, 238, 255)' && style.color==='rgb(89, 57, 230)' && getComputedStyle(row.firstElementChild).color===style.color})()") as? Bool
+                        let selected=try await trayWeb.evaluateJavaScript("(()=>{const rows=document.querySelectorAll('.native-menu button'),row=rows[\(index)],style=getComputedStyle(row);return document.querySelectorAll('.native-menu .host-hover').length===1 && row.classList.contains('host-hover') && style.backgroundColor==='rgba(166, 240, 34, 0.14)' && style.color==='rgb(166, 240, 34)' && getComputedStyle(row.firstElementChild).color===style.color})()") as? Bool
                         highlighted = highlighted && selected==true
                     }
-                    try check(highlighted && trayPanel!.acceptsMouseMovedEvents && trayWeb.trackingAreas.contains{$0.options.contains(.activeAlways)},"All four inactive menu rows use the website violet selection surface and readable text and checkmarks")
+                    try check(highlighted && trayPanel!.acceptsMouseMovedEvents && trayWeb.trackingAreas.contains{$0.options.contains(.activeAlways)},"All four inactive menu rows use the RimNote lime selection surface and readable text and checkmarks")
                     try await snapshot(trayWeb,to:directory.appendingPathComponent("macos-menu.png"))
                     trayWeb.onPointerMoved?(nil);try await Task.sleep(nanoseconds:80_000_000)
                     let cleared=try await trayWeb.evaluateJavaScript("document.querySelectorAll('.native-menu .host-hover').length===0") as? Bool
