@@ -125,6 +125,7 @@
 /* The website's controls are separate from the simulated operating system. */
 .demoBar { display: flex; flex: none; align-items: center; gap: 12px; width: var(--width); margin: 0 auto; padding: 0 4px 10px; font-size: 13px; }
 .demoTitle { margin-right: auto; font-weight: 600; }
+.fold:not([data-platform-ready="true"]) .platforms button { transition: none !important; }
 .platforms { display: flex; align-items: center; padding: 3px; gap: 2px; border-radius: 9px; background: var(--mist); }
 .platforms button { min-height: 30px; padding: 0 12px; border-radius: 6px; color: var(--ink-2); transition: color 150ms, background 150ms; }
 .platforms button[aria-pressed="true"] { color: var(--ink); background: var(--canvas); box-shadow: 0 1px 3px #0000001a; }

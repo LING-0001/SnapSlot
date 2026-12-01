@@ -293,6 +293,10 @@
   font-size: 28px;
 }
 
+.ss-download-choice:not([data-platform-ready="true"]) .ss-download-tabs button {
+  transition: none !important;
+}
+
 .ss-download-tabs {
   display: flex;
   width: min(340px, 100%);

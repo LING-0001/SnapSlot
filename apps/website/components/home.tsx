@@ -115,7 +115,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
   ], [demo.ocrPhotoText, demo.ocrSampleLabel, demo.ocrSampleText, files, t.stage.sampleText]);
   const [notes, setNotes] = useState<Note[]>(() => initialNotes());
   const [focus, setFocus] = useState(1);
-  const [platform,setOs] = useDesktopPlatform();
+  const [platform,setOs,platformReady] = useDesktopPlatform();
   const os: Os = platform ?? "win";
   const [running, setRunning] = useState(true);
   const [pinned, setPinned] = useState(false);
@@ -727,7 +727,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
     </div>
 
     <Main id="top" className={s.main}>
-      <div className={s.fold} data-os={os} style={{visibility:platform?undefined:"hidden"}}>
+      <div className={s.fold} data-os={platform ?? undefined} data-platform-ready={platformReady ? "true" : undefined} style={{visibility:platform?undefined:"hidden"}}>
         <section className={s.hero}>
           <div className={s.heroCopy}><h1>{t.headline}</h1>
           <p className={s.sub}>{t.sub}</p>
@@ -741,7 +741,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
         <div className={s.demoBar} role="group" aria-label={embedded ? info.label : demo.title}>
           <span className={s.demoTitle}>{embedded ? info.label : demo.title}</span>{embedded && <span className={s.scopeInline}>{info.scope}</span>}
           <div className={s.platforms} role="group" aria-label={demo.platforms}>
-            {(["mac", "win"] as const).map((platform) => <button key={platform} aria-pressed={os === platform} onClick={() => { setOs(platform); setMenu(false); setPreviewNote(null); }} aria-controls="stage">{platform === "win" ? "Windows" : "macOS"}</button>)}
+            {(["mac", "win"] as const).map((item) => <button key={item} aria-pressed={platform === item} onClick={() => { setOs(item); setMenu(false); setPreviewNote(null); }} aria-controls="stage">{item === "win" ? "Windows" : "macOS"}</button>)}
           </div>
           {!embedded && <button className={s.demoReveal} disabled={!running} onClick={showNotes} aria-controls="stage">{demo.reveal}</button>}
           <button className={s.replay} onClick={replay} title={demo.replay} aria-label={demo.replay}>
@@ -754,7 +754,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
             data-active={stageVisible}
             data-density={demoDensity}
             className={s.stage}
-            data-os={os}
+            data-os={platform ?? undefined}
             ref={stageRef}
             onMouseMove={onStageMove}
             onMouseLeave={onStageLeave}
