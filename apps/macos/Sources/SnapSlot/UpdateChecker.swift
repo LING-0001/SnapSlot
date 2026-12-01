@@ -15,7 +15,7 @@ enum UpdateChecker {
     static func isAllowedExternalURL(_ raw: String) -> URL? {
         guard let url = URL(string: raw), url.scheme == "https", let host = url.host?.lowercased() else { return nil }
         if host == "github.com" && (url.path.hasPrefix("/LING-0001/RimNote") || url.path.hasPrefix("/LING-0001/SnapSlot")) { return url }
-        if host == "snapslot.linglinglab.top" { return url }
+        if host == "rimnote.linglinglab.top" { return url }
         return nil
     }
 

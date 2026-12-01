@@ -281,7 +281,7 @@ def build(locale: str) -> str:
     link = lambda l: f"{up}README.md" if l == "zh-Hans" else (f"{up}docs/readme/README.{l}.md" if up == "" else f"README.{l}.md")
     langs = " · ".join(f"<b>{NAMES[l]}</b>" if l == locale else f'<a href="{link(l)}">{NAMES[l]}</a>' for l in ORDER)
     fix = lambda text: text.replace("](CONTRIBUTING.md)", f"]({up}CONTRIBUTING.md)").replace("](BRANDING.md)", f"]({up}BRANDING.md)").replace("](docs/releases/hosting.md)", f"]({up}docs/releases/hosting.md)")
-    site = f"https://snapslot.linglinglab.top/{locale}/"
+    site = f"https://rimnote.linglinglab.top/{locale}/"
     steps = "\n".join(f"{i}. **{title}**<br>\n   {text}" for i, (title, text) in enumerate([t["s_edge"], t["s_select"], t["s_drag"]], 1))
     bindings = t["keys"][:2] + [(t["key_preview"], "Space", "Space")] + t["keys"][2:]
     keys = "\n".join(f"| {action} | {kbd(mac)} | {kbd(win)} |" for action, win, mac in bindings)

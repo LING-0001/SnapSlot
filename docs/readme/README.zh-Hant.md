@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/LING-0001/RimNote/releases/download/v1.1.5/RimNote-1.1.5-macOS-universal.dmg"><b>下載 macOS 版</b></a> ·
   <a href="https://github.com/LING-0001/RimNote/releases/download/v1.1.5/RimNote-1.1.5-windows-x64-setup.exe"><b>下載 Windows 版</b></a> ·
-  <a href="https://snapslot.linglinglab.top/zh-Hant/">線上體驗</a>
+  <a href="https://rimnote.linglinglab.top/zh-Hant/">線上體驗</a>
 </p>
 
 <p align="center"><a href="../../README.md">简体中文</a> · <a href="README.en.md">English</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a></p>

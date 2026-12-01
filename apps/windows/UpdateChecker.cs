@@ -20,7 +20,7 @@ internal static class UpdateChecker
         var host = uri.Host.ToLowerInvariant();
         if (host == "github.com" && (uri.AbsolutePath.StartsWith("/LING-0001/RimNote", StringComparison.Ordinal) || uri.AbsolutePath.StartsWith("/LING-0001/SnapSlot", StringComparison.Ordinal)))
             return true;
-        return host == "snapslot.linglinglab.top";
+        return host == "rimnote.linglinglab.top";
     }
 
     public static async Task<UpdateOutcome> CheckAsync(string currentVersion)

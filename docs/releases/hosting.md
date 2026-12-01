@@ -74,7 +74,7 @@ Nginx 的 root 指向静态产物目录，保持已有附件下载与 Range 配�
 
 已公开的 v1.1.2 Mac 包仍为 ad-hoc 签名、未公证；新流程需要以下配置和实际公证通过后才能发行签名包，不覆盖已经公开的附件或校验值。Windows 签名状态不变。
 
-在 `LING-0001/SnapSlot` 的 GitHub Actions Secrets 中配置：
+在 `LING-0001/RimNote` 的 GitHub Actions Secrets 中配置：
 
 | Secret | 用途 |
 | --- | --- |

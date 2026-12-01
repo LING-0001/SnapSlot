@@ -155,7 +155,7 @@ Section "SnapSlot"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "QuietUninstallString" '$\"$INSTDIR\Uninstall.exe$\" /S'
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "URLInfoAbout" "https://snapslot.linglinglab.top/"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "URLInfoAbout" "https://rimnote.linglinglab.top/"
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "EstimatedSize" ${INSTALLED_KB}
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "NoModify" 1
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot" "NoRepair" 1
