@@ -7,7 +7,7 @@ import { repositoryRoot, verifySourceVersion } from './verify-source.mjs';
 export function validateManifest(manifest, version) {
   if (manifest.version !== version || manifest.tag !== `v${version}` || Object.keys(manifest.packages || {}).sort().join(',') !== 'macos,windows') throw new Error('Downloaded release version mismatch.');
   for (const [platform, suffix] of [['macos', 'macOS-universal.dmg'], ['windows', 'windows-x64-setup.exe']]) {
-    const pkg = manifest.packages?.[platform], name = `SnapSlot-${version}-${suffix}`;
+    const pkg = manifest.packages?.[platform], name = `RimNote-${version}-${suffix}`;
     if (pkg?.file !== name || pkg.url !== `/downloads/v${version}/${name}` || !/^[a-f0-9]{64}$/.test(pkg.sha256) || !Number.isSafeInteger(pkg.size) || pkg.size < 512 || pkg.size >= 2 * 1024 * 1024 * 1024) throw new Error(`Invalid ${platform} release metadata.`);
   }
   return manifest;

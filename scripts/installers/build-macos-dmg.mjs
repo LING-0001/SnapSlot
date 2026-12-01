@@ -22,12 +22,12 @@ try {
   const background = path.join(scratch, "background.png");
   run("swift", ["scripts/installers/dmg-background.swift", background]);
   const dmgbuild = process.env.DMGBUILD_EXECUTABLE || path.join(root, ".tools/dmgbuild/bin/dmgbuild");
-  run(dmgbuild, ["-s", "scripts/installers/dmg-settings.py", "-D", `app=${app}`, "-D", `background=${background}`, `SnapSlot ${version}`, output]);
+  run(dmgbuild, ["-s", "scripts/installers/dmg-settings.py", "-D", `app=${app}`, "-D", `background=${background}`, `RimNote ${version}`, output]);
   run("hdiutil", ["verify", output]);
   run("hdiutil", ["attach", "-readonly", "-nobrowse", "-mountpoint", mount, output]);
   mounted = true;
-  run("codesign", ["--verify", "--deep", "--strict", path.join(mount, "SnapSlot.app")]);
-  run("lipo", [path.join(mount, "SnapSlot.app/Contents/MacOS/SnapSlot"), "-verify_arch", "arm64", "x86_64"]);
+  run("codesign", ["--verify", "--deep", "--strict", path.join(mount, "RimNote.app")]);
+  run("lipo", [path.join(mount, "RimNote.app/Contents/MacOS/SnapSlot"), "-verify_arch", "arm64", "x86_64"]);
   if (await readlink(path.join(mount, "Applications")) !== "/Applications") throw new Error("DMG is missing its Applications shortcut");
   console.log("DMG verified: mounted app retains a valid signature and both architectures; Applications shortcut is correct.");
 } finally {

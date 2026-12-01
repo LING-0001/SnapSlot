@@ -27,7 +27,7 @@ else
   swift build --package-path apps/macos -c release --product SnapSlot
 fi
 snapslot_output="${SNAPSLOT_MAC_OUTPUT:-$snapslot_root/artifacts/macos}"
-snapslot_app="$snapslot_temporary/SnapSlot.app"
+snapslot_app="$snapslot_temporary/RimNote.app"
 mkdir -p "$snapslot_app/Contents/MacOS" "$snapslot_app/Contents/Resources" "$snapslot_output"
 if $snapslot_universal; then
   snapslot_arm_bin="$(swift build --package-path apps/macos -c release --triple arm64-apple-macosx13.0 --scratch-path "$snapslot_temporary/arm64" --show-bin-path)"
@@ -40,6 +40,7 @@ fi
 cp apps/macos/Info.plist "$snapslot_app/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $snapslot_version" "$snapslot_app/Contents/Info.plist"
 cp -R "$snapslot_temporary/NativeUI" "$snapslot_app/Contents/Resources/NativeUI"
+if [[ -d apps/macos/Resources ]]; then cp -R apps/macos/Resources/. "$snapslot_app/Contents/Resources/"; fi
 cp assets/brand/snapslot-icon-1024.png "$snapslot_app/Contents/Resources/BrandIcon.png"
 snapslot_icon_hash="$(shasum -a 256 assets/brand/snapslot-icon-1024.png | cut -c 1-12)"
 snapslot_icon="AppIcon-$snapslot_icon_hash"
@@ -53,11 +54,11 @@ if $snapslot_archive; then
 fi
 # Publish only after the replacement is built and verified. Formats are exclusive:
 # local builds keep the app; CI builds keep the ZIP.
-rm -rf "$snapslot_output/SnapSlot.app" "$snapslot_output/SnapSlot-macOS.zip" "$snapslot_output/AppIcon.iconset"
+rm -rf "$snapslot_output/SnapSlot.app" "$snapslot_output/RimNote.app" "$snapslot_output/SnapSlot-macOS.zip" "$snapslot_output/AppIcon.iconset"
 if $snapslot_archive; then
   mv "$snapslot_temporary/SnapSlot-macOS.zip" "$snapslot_output/SnapSlot-macOS.zip"
   printf '\nBuilt: %s\n' "$snapslot_output/SnapSlot-macOS.zip"
 else
-  mv "$snapslot_app" "$snapslot_output/SnapSlot.app"
-  printf '\nBuilt: %s\nRun: open "%s"\n' "$snapslot_output/SnapSlot.app" "$snapslot_output/SnapSlot.app"
+  mv "$snapslot_app" "$snapslot_output/RimNote.app"
+  printf '\nBuilt: %s\nRun: open "%s"\n' "$snapslot_output/RimNote.app" "$snapslot_output/RimNote.app"
 fi

@@ -3,6 +3,7 @@
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>SnapSlot</string>
 <key>CFBundleDisplayName</key><string>RimNote</string>
+<key>LSHasLocalizedDisplayName</key><true/>
 <key>CFBundleIdentifier</key><string>app.snapslot.desktop</string>
 <key>CFBundleExecutable</key><string>SnapSlot</string>
 <key>CFBundlePackageType</key><string>APPL</string>

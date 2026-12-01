@@ -16,7 +16,7 @@ const manifest = JSON.parse(await readFile(path.join(folder, "manifest.json"), "
 if (manifest.version !== version || manifest.tag !== `v${version}`) throw new Error("Release manifest version mismatch");
 if (process.env.SNAPSLOT_REQUIRE_MAC_NOTARIZATION === '1') validateMacNotarization(manifest.packages?.macos, process.env.APPLE_TEAM_ID);
 if (process.env.GITHUB_REF_TYPE === "tag" && process.env.GITHUB_REF_NAME !== manifest.tag) throw new Error("The Git tag does not match release.json");
-const expected = { macos: `SnapSlot-${version}-macOS-universal.dmg`, windows: `SnapSlot-${version}-windows-x64-setup.exe` };
+const expected = { macos: `RimNote-${version}-macOS-universal.dmg`, windows: `RimNote-${version}-windows-x64-setup.exe` };
 const sums = [];
 for (const [platform, filename] of Object.entries(expected)) {
   const pkg = manifest.packages[platform];

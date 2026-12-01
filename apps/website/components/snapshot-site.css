@@ -74,11 +74,11 @@
 }
 
 .ss-site .ll-product-brand img {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #ffffff;
-  padding: 2px;
+  width: 42px;
+  height: 42px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
 }
 
 .ss-site .ll-product-brand small {
@@ -281,12 +281,12 @@
 
 .ss-download-icon {
   display: block;
-  width: 72px;
-  height: 72px;
-  border-radius: 18px;
-  background: #ffffff;
-  padding: 4px;
-  margin: 0 auto 16px;
+  width: 84px;
+  height: 84px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0 auto 14px;
 }
 
 .ss-downloads h2 {

@@ -65,7 +65,7 @@ try {
     run(dotnet, ["run", "--project", "apps/windows/Checks/SnapSlot.Windows.Checks.csproj"]);
     run(dotnet, ["publish", "apps/windows/SnapSlot.Windows.csproj", "-c", "Release", "-r", "win-x64", "--self-contained", "true", "-p:PublishSingleFile=false", `-p:Version=${version}`, `-p:NativeUiPath=${native}`, "-p:DebugType=None", "-p:DebugSymbols=false", "-o", path.join(stage, "windows")]);
   }
-  const app = path.join(stage, "macos/SnapSlot.app"), windows = path.join(stage, "windows");
+  const app = path.join(stage, "macos/RimNote.app"), windows = path.join(stage, "windows");
   run("codesign", ["--verify", "--deep", "--strict", app]);
   run("lipo", [path.join(app, "Contents/MacOS/SnapSlot"), "-verify_arch", "arm64", "x86_64"]);
   const stamp = spawnSync("/usr/libexec/PlistBuddy", ["-c", "Print :CFBundleShortVersionString", path.join(app, "Contents/Info.plist")], { encoding: "utf8" });
@@ -106,7 +106,7 @@ try {
     run(path.join(app, "Contents/MacOS/SnapSlot"), [`--${mode}`, path.join(temporary, mode)]);
   }
   const bundle = path.join(temporary, "ready"); await mkdir(bundle);
-  const files = { macos: `SnapSlot-${version}-macOS-universal.dmg`, windows: `SnapSlot-${version}-windows-x64-setup.exe` };
+  const files = { macos: `RimNote-${version}-macOS-universal.dmg`, windows: `RimNote-${version}-windows-x64-setup.exe` };
   run(process.execPath, ["scripts/installers/build-macos-dmg.mjs", app, path.join(bundle, files.macos)]);
   const dmgSubmission = notarizeDmg(path.join(bundle, files.macos), signing);
 

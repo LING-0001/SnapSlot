@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="100%" stop-color="#0B0D12"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A6F022" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A6F022" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="638" height="398" rx="17" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <rect x="28" y="26" width="220" height="30" rx="15" fill="url(#glow)" stroke="rgba(166,240,34,0.35)" stroke-width="1"/>
+  <circle cx="46" cy="41" r="5" fill="#A6F022"/>
+  <text x="60" y="46" fill="#A6F022" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">MEETING SPEC · V1.1.5</text>
+
+  <text x="32" y="102" fill="#F4F4F5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="26" font-weight="700">RimNote 发布会核对清单</text>
+  <line x1="32" y1="124" x2="608" y2="124" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+
+  <rect x="32" y="146" width="576" height="58" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="50" y="172" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">01  本机离线 OCR</text>
+  <text x="50" y="193" fill="#F4F4F5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="500">按 Space 一键提取截图文字 · 零上传</text>
+
+  <rect x="32" y="218" width="576" height="58" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="50" y="244" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600">02  独立悬浮贴纸</text>
+  <text x="50" y="265" fill="#F4F4F5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="500">按 F 拆出置顶悬浮窗 · 支持透明度调节</text>
+
+  <rect x="32" y="294" width="576" height="68" rx="12" fill="rgba(166,240,34,0.07)" stroke="rgba(166,240,34,0.28)" stroke-width="1"/>
+  <text x="50" y="322" fill="#A6F022" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">ACCESS CODE / VERIFY TOKEN</text>
+  <text x="50" y="348" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0.08em">RIM-2026-8841-OCR</text>
+</svg>

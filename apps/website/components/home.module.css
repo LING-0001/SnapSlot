@@ -898,10 +898,10 @@
 }
 
 /* Current product surfaces: soft pearl, blue-violet actions, quiet graphite. */
-.page{--ink:#171824;--ink-2:#626774;--ink-3:#737986;--canvas:#fff;--mist:#f8f9fb;--blue:#6c4dff;--blue-link:#6c4dff;--hairline:#e8eaf0;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.page[data-skin="glass"]{--note-bg:#ffffffd9;--note-ink:#171824;--note-line:#fffffff0;--pin:#6c4dff}
-.page[data-skin="paper"]{--note-bg:#fff;--note-ink:#171824;--note-line:#e8eaf0;--pin:#6c4dff}
-.page[data-skin="graphite"]{--note-bg:#252533ed;--note-ink:#f5f4fc;--note-line:#ffffff24;--pin:#b7a8ff}
+.page{--ink:#171824;--ink-2:#626774;--ink-3:#737986;--canvas:#fff;--mist:#f8f9fb;--blue:#a6f022;--blue-link:#a6f022;--hairline:#e8eaf0;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.page[data-skin="glass"]{--note-bg:#ffffffd9;--note-ink:#171824;--note-line:#fffffff0;--pin:#a6f022}
+.page[data-skin="paper"]{--note-bg:#fff;--note-ink:#171824;--note-line:#e8eaf0;--pin:#a6f022}
+.page[data-skin="graphite"]{--note-bg:#1c1e27f0;--note-ink:#f5f4fc;--note-line:#ffffff22;--pin:#a6f022}
 .face{border-radius:16px;padding:7px;box-shadow:inset 0 0 0 .7px var(--note-line),0 5px 20px -6px #23233740;transition:box-shadow 180ms,background 180ms,color 180ms}
 .current .face{box-shadow:inset 0 0 0 .7px var(--note-line),0 10px 28px -8px #23233750}
 .arm:hover .face,.face:focus-visible{transform:none;box-shadow:inset 0 0 0 1.5px var(--pin),0 10px 28px -8px #23233750}
@@ -938,8 +938,7 @@
 .embedded .stage{background:#477a9b;overflow:clip}
 .embedded .wallpaper{background:#477a9b center / cover no-repeat;opacity:1;filter:none}
 .embedded .wallpaper:after{display:none}
-.embedded .stage[data-os=mac] .wallpaper{background-image:url('/desktop/macos-sonoma-dusk.jpg');background-position:center 48%}
-.embedded .stage[data-os=win] .wallpaper{background-image:url('/desktop/windows-11-bloom.jpg')}
+.embedded .stage[data-os=mac] .wallpaper,.embedded .stage[data-os=win] .wallpaper{background-position:center 48%}
 .embedded .stage[data-os][data-density] .dial{scale:1;transform-origin:50% 0;top:16px;height:240px}
 .embedded .arm{top:26px}
 .embedded .counter{display:block;top:calc(12px + var(--card-h) + 7px)}
@@ -1180,4 +1179,560 @@
  .embedded .stage[data-os][data-density] .placeholder{min-height:20px;margin-top:6px;font-size:12px}
  .embedded .stage[data-os][data-density] .docActions{padding:5px 8px}
  .embedded .docPaste{min-height:30px;font-size:12px;padding:5px 10px}
+}
+
+/* Web Demo v1.1.5: Interactive OCR, Floating Sticky Notes & Obsidian Frosted Desktop (scoped away from native-ui) */
+.floatBtn {
+ position: absolute;
+ top: 5px;
+ right: 53px;
+ z-index: 5;
+ display: grid;
+ place-items: center;
+ width: 24px;
+ height: 24px;
+ border-radius: 7px;
+ background: rgba(15, 16, 22, 0.84);
+ color: #f4f4f5;
+ backdrop-filter: blur(8px);
+ opacity: 0;
+ transition: opacity 150ms, background 150ms, transform 150ms;
+}
+.card:hover .floatBtn,
+.card:focus-within .floatBtn {
+ opacity: 1;
+}
+@media (hover: none) {
+ .current .floatBtn { opacity: 1; }
+}
+.floatBtn:hover {
+ background: #a6f022;
+ color: #09090b;
+ transform: scale(1.06);
+}
+
+.previewActions {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+}
+.notePreview > header .ocrTrigger,
+.notePreview > header .previewFloatBtn {
+ width: auto;
+ height: 30px;
+ padding: 0 13px;
+ border-radius: 999px;
+ font-size: 12px;
+ font-weight: 600;
+ line-height: 1;
+ white-space: nowrap;
+ flex: none;
+ transition: background 150ms, color 150ms, opacity 150ms;
+}
+.notePreview > header .ocrTrigger {
+ background: #a6f022;
+ color: #09090b;
+}
+.notePreview > header .ocrTrigger:hover:not(:disabled) {
+ background: #bcf54e;
+}
+.notePreview > header .ocrTrigger:disabled {
+ opacity: 0.65;
+ cursor: progress;
+}
+.notePreview > header .previewFloatBtn {
+ background: rgba(255, 255, 255, 0.08);
+ border: 1px solid rgba(255, 255, 255, 0.14);
+ color: #f4f4f5;
+}
+.notePreview > header .previewFloatBtn:hover {
+ background: rgba(255, 255, 255, 0.15);
+}
+.previewImageWrap {
+ position: relative;
+ display: inline-block;
+ max-width: 100%;
+ overflow: hidden;
+ border-radius: 10px;
+}
+.ocrScanLine {
+ position: absolute;
+ left: 0;
+ right: 0;
+ top: 0;
+ height: 3px;
+ background: linear-gradient(90deg, transparent, #a6f022, transparent);
+ box-shadow: 0 0 18px 4px rgba(166, 240, 34, 0.55);
+ animation: ocrScan 460ms ease-in-out infinite alternate;
+}
+@keyframes ocrScan {
+ from { top: 6%; }
+ to { top: 92%; }
+}
+.ocrResultBox {
+ margin-top: 12px;
+ padding: 12px 14px;
+ border-radius: 12px;
+ background: rgba(166, 240, 34, 0.07);
+ border: 1px solid rgba(166, 240, 34, 0.28);
+ text-align: left;
+}
+.ocrResultHead {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ margin-bottom: 8px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #a6f022;
+}
+.ocrResultBtns {
+ display: flex;
+ gap: 6px;
+}
+.ocrResultBtns button {
+ height: 26px;
+ padding: 0 10px;
+ border-radius: 999px;
+ font-size: 11px;
+ font-weight: 600;
+ background: rgba(255, 255, 255, 0.1);
+ color: #f4f4f5;
+}
+.ocrResultBtns button:hover {
+ background: rgba(255, 255, 255, 0.18);
+}
+.ocrCollectBtn {
+ background: #a6f022 !important;
+ color: #09090b !important;
+}
+.ocrResultText {
+ margin: 0;
+ font-family: inherit;
+ font-size: 12.5px;
+ line-height: 1.55;
+ color: #f4f4f5;
+ white-space: pre-wrap;
+ user-select: text;
+ max-height: 108px;
+ overflow-y: auto;
+}
+
+.floatCard {
+ position: absolute;
+ z-index: 65;
+ width: 244px;
+ border-radius: 14px;
+ overflow: hidden;
+ background: rgba(16, 18, 24, 0.9);
+ border: 1px solid rgba(166, 240, 34, 0.34);
+ backdrop-filter: blur(22px);
+ box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+ color: #f4f4f5;
+ transition: opacity 160ms ease;
+}
+.floatCardBar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ padding: 7px 10px;
+ background: rgba(255, 255, 255, 0.05);
+ border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+ cursor: grab;
+ user-select: none;
+ touch-action: none;
+}
+.floatCardBar:active { cursor: grabbing; }
+.floatCardTitle {
+ font-size: 11.5px;
+ font-weight: 600;
+ color: #d4d4d8;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+}
+.floatCardBtns {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ flex: none;
+}
+.floatCardBtns button {
+ min-width: 24px;
+ height: 22px;
+ padding: 0 6px;
+ border-radius: 6px;
+ font-size: 11px;
+ font-weight: 600;
+ color: #d4d4d8;
+ background: rgba(255, 255, 255, 0.08);
+}
+.floatCardBtns button:hover {
+ background: rgba(166, 240, 34, 0.22);
+ color: #a6f022;
+}
+.floatCardBody {
+ padding: 10px;
+}
+.floatCardBody img {
+ display: block;
+ width: 100%;
+ border-radius: 8px;
+}
+.floatCardBody p {
+ margin: 0;
+ font-size: 12.5px;
+ line-height: 1.55;
+ color: #f4f4f5;
+ white-space: pre-wrap;
+ max-height: 150px;
+ overflow-y: auto;
+}
+
+/* Obsidian Frosted Dark Desktop Theme for Embedded Web Demo Only */
+.embedded:not(:global(.native-page)) .fold {
+ background: #11131a;
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ box-shadow: 0 28px 72px -24px rgba(0, 0, 0, 0.85);
+}
+.embedded:not(:global(.native-page)) .demoBar {
+ background: transparent;
+ color: #d4d4d8;
+}
+.embedded:not(:global(.native-page)) .demoTitle {
+ color: #f4f4f5;
+ font-weight: 600;
+}
+.embedded:not(:global(.native-page)) .scopeInline {
+ color: #a1a1aa;
+}
+.embedded:not(:global(.native-page)) .platforms {
+ display: inline-flex;
+ align-items: center;
+ height: 32px;
+ padding: 2px;
+ border-radius: 999px;
+ background: rgba(255, 255, 255, 0.06);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.embedded:not(:global(.native-page)) .platforms button {
+ min-height: 26px;
+ height: 26px;
+ padding: 0 13px;
+ border-radius: 999px;
+ color: #a1a1aa;
+ font-size: 12px;
+ line-height: 1;
+}
+.embedded:not(:global(.native-page)) .platforms button:hover:not([aria-pressed="true"]) {
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .platforms button[aria-pressed="true"] {
+ background: #ffffff;
+ color: #09090b;
+ font-weight: 600;
+}
+.embedded:not(:global(.native-page)) .replay {
+ min-height: 32px;
+ height: 32px;
+ padding: 0 13px;
+ border-radius: 999px;
+ gap: 6px;
+ white-space: nowrap;
+ background: rgba(255, 255, 255, 0.06);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .replay:hover {
+ background: rgba(255, 255, 255, 0.12);
+ color: #ffffff;
+}
+@media (max-width: 760px) {
+ .embedded:not(:global(.native-page)) .replay {
+  width: 32px;
+  padding: 0;
+ }
+}
+.embedded:not(:global(.native-page)) .stage {
+ background: #0c0d12;
+ box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.embedded:not(:global(.native-page)) .wallpaper {
+ background:
+  radial-gradient(ellipse 64% 50% at 50% 0%, rgba(166, 240, 34, 0.15), transparent 68%),
+  radial-gradient(ellipse 52% 48% at 14% 88%, rgba(88, 101, 242, 0.16), transparent 72%),
+  radial-gradient(ellipse 46% 44% at 86% 84%, rgba(166, 240, 34, 0.08), transparent 70%),
+  linear-gradient(160deg, #11131b 0%, #090a0f 55%, #0d1017 100%) !important;
+ opacity: 1 !important;
+}
+.embedded:not(:global(.native-page)) .menubar {
+ background: rgba(12, 13, 18, 0.78);
+ border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .taskbar {
+ background: rgba(16, 18, 25, 0.88);
+ border-top: 1px solid rgba(255, 255, 255, 0.1);
+ color: #e4e4e7;
+ backdrop-filter: blur(24px);
+}
+.embedded:not(:global(.native-page)) .taskbar .clock,
+.embedded:not(:global(.native-page)) .taskbar .glyphs {
+ color: #d4d4d8;
+}
+.embedded:not(:global(.native-page)) .dock,
+.embedded:not(:global(.native-page)) .stage[data-os=mac][data-density] .dock {
+ background: rgba(22, 24, 33, 0.76);
+ border: 1px solid rgba(255, 255, 255, 0.14);
+ box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.embedded .trayMenu,
+.embedded .stage[data-os="mac"] .trayMenu {
+ background: rgba(17, 19, 26, 0.96);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+ color: #f4f4f5;
+}
+.embedded .trayMenu button,
+.embedded .stage[data-os="mac"] .trayMenu button {
+ color: #e4e4e7;
+}
+.embedded .trayMenu button:hover,
+.embedded .trayMenu button:focus-visible,
+.embedded .stage[data-os="mac"] .trayMenu button:hover,
+.embedded .stage[data-os="mac"] .trayMenu button:focus-visible {
+ background: rgba(166, 240, 34, 0.14);
+ color: #a6f022;
+}
+.embedded .trayMenu hr {
+ border-color: rgba(255, 255, 255, 0.08);
+}
+.embedded:not(:global(.native-page)) .firstStep {
+ background: rgba(17, 19, 26, 0.86);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ backdrop-filter: blur(22px);
+ box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .exampleSentence {
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .pinExample {
+ background: #a6f022;
+ color: #09090b;
+ font-weight: 700;
+}
+.embedded:not(:global(.native-page)) .pinExample:hover:not(:disabled) {
+ background: #bcf54e;
+}
+.embedded:not(:global(.native-page)) .noteCount,
+.embedded:not(:global(.native-page)) .appearanceLabel,
+.embedded:not(:global(.native-page)) .stepFeedback {
+ color: #a1a1aa;
+}
+.embedded:not(:global(.native-page)) .demoTools {
+ gap: 8px;
+}
+.embedded:not(:global(.native-page)) .demoTools > :not(:first-child)::before {
+ display: none;
+}
+.embedded:not(:global(.native-page)) .appearanceSelect,
+.embedded:not(:global(.native-page)) .instructionsToggle,
+.embedded:not(:global(.native-page)) .demoReveal,
+.embedded:not(:global(.native-page)) .noteNavigation button {
+ height: 30px;
+ min-height: 30px;
+ padding: 0 11px;
+ border-radius: 8px;
+ background: rgba(255, 255, 255, 0.07);
+ border: 1px solid rgba(255, 255, 255, 0.13);
+ color: #f4f4f5;
+ font-size: 12px;
+ font-weight: 500;
+ transition: background 140ms, border-color 140ms, color 140ms;
+}
+.embedded:not(:global(.native-page)) .appearanceSelect {
+ padding-right: 24px;
+}
+.embedded:not(:global(.native-page)) .noteNavigation button {
+ width: 30px;
+ padding: 0;
+}
+.embedded:not(:global(.native-page)) .instructionsToggle:hover,
+.embedded:not(:global(.native-page)) .demoReveal:hover:not(:disabled),
+.embedded:not(:global(.native-page)) .noteNavigation button:hover:not(:disabled) {
+ background: rgba(255, 255, 255, 0.14);
+ border-color: rgba(166, 240, 34, 0.4);
+ color: #ffffff;
+}
+.embedded:not(:global(.native-page)) .appearanceSelect option {
+ background: #14161e;
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .stage[data-os][data-density] .doc {
+ background: rgba(17, 19, 26, 0.9);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ box-shadow: 0 24px 56px -22px rgba(0, 0, 0, 0.78);
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .stage[data-os][data-density] .docBar {
+ background: rgba(255, 255, 255, 0.04);
+ border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+ color: #e4e4e7;
+}
+.embedded:not(:global(.native-page)) .docBar > button {
+ color: #a6f022;
+}
+.embedded:not(:global(.native-page)) .caption i {
+ color: #a1a1aa;
+}
+.embedded:not(:global(.native-page)) .stage[data-os][data-density] .docTitle {
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .stage[data-os][data-density] .docText {
+ color: #e4e4e7;
+}
+.embedded:not(:global(.native-page)) .stage[data-os][data-density] .placeholder {
+ color: #a1a1aa;
+ border: 1px dashed rgba(255, 255, 255, 0.14);
+ background: rgba(255, 255, 255, 0.03);
+}
+.embedded:not(:global(.native-page)) .stage[data-os][data-density] .docActions {
+ border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.embedded:not(:global(.native-page)) .docPaste {
+ background: #a6f022;
+ color: #09090b;
+ font-weight: 700;
+}
+.embedded:not(:global(.native-page)) .docPaste:not(:disabled):hover {
+ background: #bcf54e;
+}
+.embedded:not(:global(.native-page)) .coach {
+ background: rgba(17, 19, 26, 0.96);
+ border: 1px solid rgba(255, 255, 255, 0.14);
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .coach b {
+ background: #a6f022;
+ color: #09090b;
+}
+.embedded .notePreview,
+.embedded:not(:global(.native-page)) .demoInstructions,
+.embedded .window {
+ background: rgba(16, 18, 24, 0.94);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ color: #f4f4f5;
+ backdrop-filter: blur(26px);
+ box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
+}
+.embedded .notePreview header,
+.embedded:not(:global(.native-page)) .helpHeader,
+.embedded .windowBar {
+ border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+ color: #f4f4f5;
+}
+.embedded .notePreview > header button:last-child,
+.embedded:not(:global(.native-page)) .helpHeader button {
+ background: rgba(255, 255, 255, 0.08);
+ color: #d4d4d8;
+}
+.embedded .previewContent p,
+.embedded:not(:global(.native-page)) .instructionsBody,
+.embedded .windowBody {
+ color: #e4e4e7;
+}
+.embedded:not(:global(.native-page)) .shortcutList dt,
+.embedded .windowBody small {
+ color: #a1a1aa;
+}
+.embedded .row {
+ background: rgba(255, 255, 255, 0.05);
+ box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+ color: #f4f4f5;
+}
+.embedded .row small {
+ color: #a1a1aa;
+}
+.embedded .toggle {
+ background: rgba(255, 255, 255, 0.18);
+}
+.embedded .toggleOn,
+.embedded .stage[data-os="mac"] .toggleOn {
+ background: #a6f022;
+}
+.embedded .toggleOn span {
+ background: #09090b;
+}
+.embedded .miniSkin[data-swatch="glass"] {
+ background: linear-gradient(135deg, #d9f99d, #f4f4f6);
+}
+.embedded .miniSkinOn {
+ box-shadow: 0 0 0 2px #14161e, 0 0 0 4px #a6f022;
+}
+.embedded .select {
+ background: rgba(255, 255, 255, 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e4e4e7' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center no-repeat;
+ box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+ color: #f4f4f5;
+}
+.embedded .select option {
+ background: #14161e;
+ color: #f4f4f5;
+}
+.embedded .danger {
+ background: rgba(239, 68, 68, 0.12);
+ box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.34);
+ color: #fca5a5;
+}
+.embedded .danger:hover:not(:disabled) {
+ background: rgba(239, 68, 68, 0.22);
+}
+.embedded .danger:disabled {
+ opacity: 0.4;
+ color: #a1a1aa;
+}
+.embedded .windowClose {
+ color: #d4d4d8;
+}
+.embedded:not(:global(.native-page)) .demoFiles .file {
+ background: rgba(255, 255, 255, 0.05);
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ color: #f4f4f5;
+}
+.embedded:not(:global(.native-page)) .demoFiles .file:hover {
+ background: rgba(255, 255, 255, 0.1);
+ border-color: rgba(166, 240, 34, 0.35);
+}
+.embedded:not(:global(.native-page)) .demoFiles .fileName {
+ color: #e4e4e7;
+}
+.embedded .emptyFan,
+.embedded .notice {
+ background: rgba(17, 19, 26, 0.92);
+ border: 1px solid rgba(255, 255, 255, 0.14);
+ color: #f4f4f5;
+}
+.embedded .coachStep {
+ background: #a6f022;
+ color: #09090b;
+ font-weight: 700;
+}
+.embedded .trayPinned {
+ background: #a6f022;
+ box-shadow: 0 0 0 1.5px #11131a;
+}
+.embedded .taskApps .appActive::after {
+ background: #a6f022;
+}
+.embedded .islandText {
+ background: #a6f022;
+ color: #09090b;
+ font-weight: 700;
+}
+.embedded .keys kbd {
+ background: rgba(255, 255, 255, 0.09);
+ border: 1px solid rgba(255, 255, 255, 0.16);
+ color: #f4f4f5;
 }

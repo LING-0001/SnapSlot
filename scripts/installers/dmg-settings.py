@@ -13,7 +13,7 @@ icon = os.path.join(app, 'Contents', 'Resources', info['CFBundleIconFile'] + '.i
 background = defines['background']
 # Changing FinderInfo on the signed app would invalidate strict codesign checks.
 window_rect = ((200, 180), (620, 400))
-icon_locations = {'SnapSlot.app': (160, 215), 'Applications': (460, 215)}
+icon_locations = {'RimNote.app': (160, 215), 'Applications': (460, 215)}
 icon_size = 96
 grid_spacing = 80
 text_size = 14

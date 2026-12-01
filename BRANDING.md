@@ -6,7 +6,7 @@ The product names, app marks and visual brand assets in `assets/brand` and
 `apps/website/public/icon.svg` are reserved brand materials, not included in
 the MIT source-code grant.
 
-The app mark is `apps/website/public/icon.svg`: a fan of notes hanging from the
-screen's top edge, the front one held by a blue pin. `assets/brand/SnapSlot.ico`
+The app mark is `apps/website/public/icon.svg`: a dark obsidian squircle with a
+top-edge rail and fanned notes anchored by an electric-lime pin. `assets/brand/SnapSlot.ico`
 (Windows, 16–256 px) matches it; `scripts/make-icon.swift` generates the macOS iconset from the master render;
 `assets/brand/snapslot-icon-1024.png` is the 1024 px master render.

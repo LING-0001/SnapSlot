@@ -14,7 +14,7 @@ test('only the owner can publish, including reruns; branch versions must match',
 function fixture() {
   const version = '1.2.0', files = {}, packages = {};
   for (const [platform, suffix] of [['macos', 'macOS-universal.dmg'], ['windows', 'windows-x64-setup.exe']]) {
-    const file = `SnapSlot-${version}-${suffix}`, data = Buffer.alloc(1024, platform === 'macos' ? 1 : 2);
+    const file = `RimNote-${version}-${suffix}`, data = Buffer.alloc(1024, platform === 'macos' ? 1 : 2);
     files[file] = data; packages[platform] = { file, url: `/downloads/v${version}/${file}`, size: data.length, sha256: createHash('sha256').update(data).digest('hex') };
   }
   const manifest = { version, tag: `v${version}`, packages };

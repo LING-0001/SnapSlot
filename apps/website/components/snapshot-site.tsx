@@ -15,7 +15,7 @@ function DownloadIcon(){return <svg width="20" height="20" viewBox="0 0 24 24" f
 export default function SnapshotSite({locale}:{locale:Locale}){
  const [platform,setDownloadPlatform]=useDesktopPlatform();
  const [showTop,setShowTop]=useState(false);
- useEffect(()=>{const onScroll=()=>setShowTop(window.scrollY>360);onScroll();window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
+ useEffect(()=>{const onScroll=()=>setShowTop(window.scrollY>80);onScroll();window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
  const downloadPlatform=platform??'win';
  const r=referenceCopy[locale];
  const t=snapshotCopy[locale],d=snapshotDeviceCopy[locale],info=landingDemoCopy[locale],home=`${process.env.NEXT_PUBLIC_HOME_URL||'https://linglinglab.top'}/${locale}/`;
@@ -55,6 +55,6 @@ export default function SnapshotSite({locale}:{locale:Locale}){
    </section>
   </main>
   <footer className="ll-shell ll-footer ss-footer"><div><a className="ll-brand" href={home}><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="currentColor"/><ellipse cx="14" cy="14" rx="12.2" ry="4.4" transform="rotate(-24 14 14)" stroke="currentColor" strokeWidth="1.8"/></svg><span>LingLingLab</span></a><p className="ss-copyright">© {new Date().getFullYear()} LingLingLab.</p></div><nav className="ll-footer-links" aria-label={t.support}><a href={home}>{t.back}</a><a href="mailto:e1347605313@gmail.com">{t.support}</a><a href="https://github.com/LING-0001/SnapSlot" target="_blank" rel="noopener noreferrer">GitHub</a></nav></footer>
-  <button type="button" className={`ss-top-btn${showTop?' is-visible':''}`} tabIndex={showTop?0:-1} aria-hidden={!showTop} aria-label={t.top} onClick={()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.getElementById('snapshot-brand')?.focus({preventScroll:true})}}>↑</button>
+  {showTop && <button type="button" className="ss-top-btn is-visible" aria-label={t.top} onClick={()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.getElementById('snapshot-brand')?.focus({preventScroll:true})}}>↑</button>}
  </div>
 }

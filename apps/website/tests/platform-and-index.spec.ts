@@ -87,7 +87,7 @@ test('website note position stays below the focused card and follows keyboard na
    return !!a&&!!b&&b.y>=a.y+a.height+3&&b.y<a.y+a.height+16;
   }).toBe(true);
   expect((await index.boundingBox())!.height).toBeLessThanOrEqual(17);
-  const coach=page.locator('[data-side]');
+  const coach=page.locator('#stage [data-side]');
   if(await coach.isVisible())await expect.poll(async()=>{
    const a=await index.boundingBox(),b=await coach.boundingBox();
    return !a||!b||a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y;

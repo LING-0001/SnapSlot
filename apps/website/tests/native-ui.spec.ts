@@ -147,7 +147,7 @@ test("settings match the website and persist changes through native commands", a
   await page.getByRole("switch", { name: "在程序坞显示图标", exact: true }).click(); await expect(page.getByRole("switch", { name: "在程序坞显示图标", exact: true })).toHaveAttribute("aria-checked", "false");
   await page.screenshot({ path: path.join(output, "settings.png"), omitBackground: true });
   await page.getByRole("button", { name: "清空全部", exact: true }).click(); await expect(page.getByRole("button", { name: "清空全部", exact: true })).toBeDisabled();
-  await page.getByRole("combobox").selectOption("en"); await expect(page.getByRole("dialog")).toHaveAttribute("aria-label", "SnapSlot Settings");
+  await page.getByRole("combobox").selectOption("en"); await expect(page.getByRole("dialog")).toHaveAttribute("aria-label", "RimNote Settings");
 });
 
 test("tray matches the four website menu actions", async ({ page }) => {
@@ -166,15 +166,15 @@ test("tray hover highlights each row, including native pointer updates from an i
   for (let index = 0; index < 4; index++) {
     const row = rows.nth(index);
     await row.hover();
-    await expect(row).toHaveCSS("background-color", "rgb(242, 238, 255)");
-    await expect(row).toHaveCSS("color", "rgb(89, 57, 230)");
-    await expect(row.locator("span")).toHaveCSS("color", "rgb(89, 57, 230)");
+    await expect(row).toHaveCSS("background-color", "rgba(166, 240, 34, 0.14)");
+    await expect(row).toHaveCSS("color", "rgb(166, 240, 34)");
+    await expect(row.locator("span")).toHaveCSS("color", "rgb(166, 240, 34)");
     await page.mouse.move(0, 0);
     const box = (await row.boundingBox())!;
     await page.evaluate(({ x, y }) => (window as any).snapslotReceive({ type: "pointer", x, y }), { x: box.x + 30, y: box.y + box.height / 2 });
     await expect(page.locator(".native-menu .host-hover")).toHaveCount(1);
-    await expect(row).toHaveCSS("background-color", "rgb(242, 238, 255)");
-    await expect(row.locator("span")).toHaveCSS("color", "rgb(89, 57, 230)");
+    await expect(row).toHaveCSS("background-color", "rgba(166, 240, 34, 0.14)");
+    await expect(row.locator("span")).toHaveCSS("color", "rgb(166, 240, 34)");
   }
   await page.screenshot({ path: path.join(output, "menu-hover.png"), omitBackground: true });
   await page.evaluate(() => (window as any).snapslotReceive({ type: "pointer", x: null, y: null }));
@@ -284,8 +284,8 @@ test("Windows settings and tray match the website's platform chrome", async ({ p
   await page.getByRole("button", { name: "石墨", exact: true }).click();await expect(page.locator("main")).toHaveAttribute("data-skin", "graphite");
   await page.getByRole("switch", { name: "固定便签", exact: true }).click();await expect(page.getByRole("switch", { name: "固定便签", exact: true })).toHaveAttribute("aria-checked", "true");
   await page.setViewportSize({ width: 244, height: 170 });await page.goto(entry+"?mode=tray");
-  const row=page.getByRole("menuitemcheckbox").last();await row.hover();await expect(row).toHaveCSS("background-color", "rgb(242, 238, 255)");
-  await expect(row).toHaveCSS("color", "rgb(89, 57, 230)");
+  const row=page.getByRole("menuitemcheckbox").last();await row.hover();await expect(row).toHaveCSS("background-color", "rgba(166, 240, 34, 0.14)");
+  await expect(row).toHaveCSS("color", "rgb(166, 240, 34)");
 });
 
 test("native menu supports arrow, Home and End navigation", async ({ page }) => {
@@ -299,7 +299,7 @@ test("native menu supports arrow, Home and End navigation", async ({ page }) => 
 test("Quit is separated, fully visible and sends only the native quit command", async ({ page }) => {
   for(const platform of ["macos","windows"] as const){
     await page.setViewportSize({width:244,height:platform==="macos"?140:170});await host(page,"tray",8,platform);
-    const quit=page.getByRole("menuitem",{name:"退出快照贴",exact:true});
+    const quit=page.getByRole("menuitem",{name:"退出边签",exact:true});
     await expect(quit).toBeInViewport({ratio:1});await expect(quit.locator("xpath=preceding-sibling::*[1]")).toHaveJSProperty("tagName","HR");
     await quit.click();expect(await page.evaluate(()=>(window as any).commands.filter((command:any)=>command.type==="quit").length)).toBe(1);
     expect(await page.evaluate(()=>(window as any).commands.some((command:any)=>command.type==="clearNotes"))).toBe(false);

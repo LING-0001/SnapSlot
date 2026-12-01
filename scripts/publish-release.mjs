@@ -9,7 +9,7 @@ const sha = process.env.GITHUB_SHA;
 if (!/^[a-f0-9]{40}$/.test(sha || '')) throw new Error('Invalid publication commit.');
 const folder = path.join(repositoryRoot, `apps/website/public/downloads/${tag}`);
 const files = [
-  path.join(folder, `SnapSlot-${version}-macOS-universal.dmg`), path.join(folder, `SnapSlot-${version}-windows-x64-setup.exe`),
+  path.join(folder, `RimNote-${version}-macOS-universal.dmg`), path.join(folder, `RimNote-${version}-windows-x64-setup.exe`),
   path.join(folder, 'SHA256SUMS.txt'), path.join(folder, 'manifest.json'),
   path.join(repositoryRoot, `artifacts/release/SnapSlot-${version}-website.zip`), path.join(repositoryRoot, `artifacts/release/SnapSlot-${version}-media.zip`),
 ];

@@ -17,12 +17,16 @@ import {useDesktopPlatform} from "@/lib/client-platform";
 
 
 type Note =
-  | { id: string; kind: "image"; src: string; label: string; fresh?: boolean }
+  | { id: string; kind: "image"; src: string; label: string; ocrText?: string; fresh?: boolean }
   | { id: string; kind: "text"; text: string; fresh?: boolean };
+type FloatItem = { id: string; note: Note; x: number; y: number; opacityIndex: number };
 type DocItem = { id: string; kind: "image"; src: string } | { id: string; kind: "text"; text: string };
 type Skin = "glass" | "paper" | "graphite";
 type Os = "win" | "mac";
 type Box = { x: number; y: number; w: number; h: number; stageHeight: number };
+
+const FLOAT_OPACITIES = [1, 0.78, 0.54] as const;
+const OCR_SPEC_SRC = "/desktop/ocr-spec.svg";
 
 const CAPACITY = 30;
 const DWELL_MS = 500;
@@ -94,17 +98,22 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
   const refCopy = referenceCopy[locale];
   const [instructionsOpen,setInstructionsOpen] = useState(false);
   const [previewNote,setPreviewNote] = useState<Note|null>(null);
+  const [ocrState, setOcrState] = useState<"idle" | "scanning" | "done">("idle");
+  const [ocrCopied, setOcrCopied] = useState(false);
+  const [floats, setFloats] = useState<FloatItem[]>([]);
+  const floatDragRef = useRef<{ id: string; offsetX: number; offsetY: number; width: number; height: number } | null>(null);
   const previewCloseRef=useRef<HTMLButtonElement>(null);
   const previewTriggerRef=useRef<HTMLElement|null>(null);
   const [collected,setCollected] = useState(false);
   const [appLocale, setAppLocale] = useState<Locale>(locale);
   const a = homeCopy[appLocale];
   const demo = demoCopy[locale];
-  const [notes, setNotes] = useState<Note[]>(() => [
-    { id: "s1", kind: "image", src: ART[0], label: files[0].label },
+  const initialNotes = useCallback((): Note[] => [
+    { id: "s1", kind: "image", src: OCR_SPEC_SRC, label: demo.ocrSampleLabel, ocrText: demo.ocrSampleText },
     { id: "s2", kind: "text", text: t.stage.sampleText },
-    { id: "s3", kind: "image", src: ART[1], label: files[1].label },
-  ]);
+    { id: "s3", kind: "image", src: ART[1], label: files[1].label, ocrText: demo.ocrPhotoText },
+  ], [demo.ocrPhotoText, demo.ocrSampleLabel, demo.ocrSampleText, files, t.stage.sampleText]);
+  const [notes, setNotes] = useState<Note[]>(() => initialNotes());
   const [focus, setFocus] = useState(1);
   const [platform,setOs] = useDesktopPlatform();
   const os: Os = platform ?? "win";
@@ -198,14 +207,68 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
       if(embedded && note){const rect=note.getBoundingClientRect();if(rect.top<96||rect.bottom>innerHeight)dialRef.current?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
     });
   };
-  const closePreview = () => {setPreviewNote(null);previewTriggerRef.current?.focus({preventScroll:true});};
-  const enlarge = (note:Note,trigger:HTMLElement) => {previewTriggerRef.current=trigger;setPreviewNote(note);};
+  const closePreview = () => {cancel("ocr"); setOcrState("idle"); setOcrCopied(false); setPreviewNote(null);previewTriggerRef.current?.focus({preventScroll:true});};
+  const enlarge = (note:Note,trigger:HTMLElement) => {cancel("ocr"); setOcrState("idle"); setOcrCopied(false); previewTriggerRef.current=trigger;setPreviewNote(note);};
+  const openFloat = (note: Note) => {
+    setFloats((list) => {
+      if (list.some((item) => item.id === note.id)) return list;
+      const stageWidth = stageRef.current?.clientWidth ?? 760;
+      const offset = (list.length % 3) * 26;
+      const x = Math.max(16, Math.min(stageWidth - 260, stageWidth - 274 - offset));
+      const y = 76 + offset;
+      return [...list.slice(-2), { id: note.id, note, x, y, opacityIndex: 0 }];
+    });
+    if (previewNote?.id === note.id) closePreview();
+  };
+  const cycleFloatOpacity = (id: string) => setFloats((list) => list.map((item) => item.id === id ? { ...item, opacityIndex: (item.opacityIndex + 1) % FLOAT_OPACITIES.length } : item));
+  const closeFloat = (id: string) => setFloats((list) => list.filter((item) => item.id !== id));
+  const startFloatDrag = (e: React.PointerEvent<HTMLElement>, item: FloatItem) => {
+    if ((e.target as Element).closest("button")) return;
+    const card = (e.currentTarget as HTMLElement).closest<HTMLElement>("[data-float-card]");
+    const stage = stageRef.current?.getBoundingClientRect();
+    if (!card || !stage) return;
+    const rect = card.getBoundingClientRect();
+    floatDragRef.current = { id: item.id, offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top, width: rect.width, height: rect.height };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const moveFloatDrag = (e: React.PointerEvent<HTMLElement>) => {
+    const drag = floatDragRef.current;
+    const stage = stageRef.current?.getBoundingClientRect();
+    if (!drag || !stage) return;
+    const x = Math.max(10, Math.min(stage.width - drag.width - 10, e.clientX - stage.left - drag.offsetX));
+    const y = Math.max(36, Math.min(stage.height - drag.height - 16, e.clientY - stage.top - drag.offsetY));
+    setFloats((list) => list.map((item) => item.id === drag.id ? { ...item, x, y } : item));
+  };
+  const endFloatDrag = () => { floatDragRef.current = null; };
+  const runDemoOcr = () => {
+    if (!previewNote || previewNote.kind !== "image" || ocrState === "scanning") return;
+    setOcrState("scanning");
+    setOcrCopied(false);
+    later("ocr", 460, () => setOcrState("done"));
+  };
+  const copyOcrText = async () => {
+    if (!previewNote || previewNote.kind !== "image") return;
+    const text = previewNote.ocrText || demo.ocrPhotoText;
+    setDemoClipboard({ id: uid(), kind: "text", text });
+    setDemoNoteCopied(true);
+    try { await navigator.clipboard.writeText(text); } catch {}
+    setOcrCopied(true);
+    later("ocr-copy", 1500, () => setOcrCopied(false));
+  };
+  const collectOcrNote = () => {
+    if (!previewNote || previewNote.kind !== "image") return;
+    const text = previewNote.ocrText || demo.ocrPhotoText;
+    add({ id: uid(), kind: "text", text, fresh: true });
+    tell(demo.ocrCollected);
+    closePreview();
+  };
   useLayoutEffect(()=>{if(previewNote)previewCloseRef.current?.focus({preventScroll:true});},[previewNote]);
   const replay = () => {
     setPreviewNote(null);
+    setOcrState("idle"); setOcrCopied(false); setFloats([]);
     setRunning(true);
     Object.values(timers.current).forEach(window.clearTimeout); timers.current = {};
-    setDragging(false); draggingNote.current=false; setNotes([{ id: "s1", kind: "image", src: ART[0], label: files[0].label }, { id: "s2", kind: "text", text: t.stage.sampleText }, { id: "s3", kind: "image", src: ART[1], label: files[1].label }]);
+    setDragging(false); draggingNote.current=false; setNotes(initialNotes());
     setCollected(false); setFocus(1); setPinned(false); setIntake(true); setHover(false); setArming(false); setPeek(false);
     edgeArmed.current = false; leaving.current = false;
     setDoc([]); setDemoClipboard(null); setDemoNoteCopied(false); setCopied(null); setNotice(null); setIsland(null); setMenu(false); setSettings(false); setStep(0);
@@ -526,6 +589,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
   const onCardKey = (e: React.KeyboardEvent<HTMLElement>, note: Note, index: number) => {
     if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key===" "){e.preventDefault();enlarge(note,e.currentTarget);return;}
+    if(e.key==="f"||e.key==="F"){e.preventDefault();openFloat(note);return;}
     if(e.key==="Enter"){e.preventDefault();void copy(note,index);return;}
     const go = (i: number) => {
       setFocus(i);
@@ -576,7 +640,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
   };
   const quitDemo = () => {
     Object.values(timers.current).forEach(window.clearTimeout);
-    setPreviewNote(null);setDragging(false);draggingNote.current=false;close(); setRunning(false); setPinned(false); setMenu(false); setSettings(false);
+    setPreviewNote(null);setOcrState("idle");setOcrCopied(false);setFloats([]);setDragging(false);draggingNote.current=false;close(); setRunning(false); setPinned(false); setMenu(false); setSettings(false);
     setNotes([]); setFocus(0); setStep(steps.length + 1); setChip(null); setCopied(null);
     setCollected(false); setDoc([]); setDemoClipboard(null); setDemoNoteCopied(false);
     tell(demo.exited);
@@ -780,6 +844,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
                         : <span className={s.noteText}>{note.text}</span>}
                       <span className={`${s.copied} ${copied === note.id ? s.copiedOn : ""}`} role={copied===note.id?"status":undefined} aria-hidden={copied!==note.id}>{copiedLocally ? demo.copiedHere : a.stage.copied}</span>
                     </Face>
+                    <button className={s.floatBtn} aria-label={demo.floatAction} title={`${demo.floatAction} (F)`} onClick={() => openFloat(note)} tabIndex={d===0?0:-1}><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><rect x="3" y="5" width="10" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M9 3h8v8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
                     <button className={s.enlarge} aria-label={guide.zoom} title={guide.zoom} onClick={e=>enlarge(note,e.currentTarget)} tabIndex={d===0?0:-1}><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="m13 13 4 4M6 8.5h5M8.5 6v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg></button>
                     <button className={s.remove} onClick={() => remove(note.id)} aria-label={a.stage.remove} tabIndex={-1}>×</button>
                   </div>
@@ -790,9 +855,67 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
             </div>
 
             {previewNote && <section className={s.notePreview} role="dialog" aria-label={guide.zoom} data-note-preview>
-              <header><b>{guide.zoom}</b><button ref={previewCloseRef} aria-label={a.settings.close} onClick={closePreview}>×</button></header>
-              <div className={s.previewContent}>{previewNote.kind==="image"?<img src={previewNote.src} alt={previewNote.label}/>:<p>{previewNote.text}</p>}</div>
+              <header>
+                <b>{previewNote.kind === "image" ? previewNote.label : guide.zoom}</b>
+                <div className={s.previewActions}>
+                  {previewNote.kind === "image" && (
+                    <button type="button" className={s.ocrTrigger} onClick={runDemoOcr} disabled={ocrState === "scanning"} data-ocr-trigger>
+                      {ocrState === "scanning" ? demo.ocrScanning : demo.ocrAction}
+                    </button>
+                  )}
+                  <button type="button" className={s.previewFloatBtn} onClick={() => openFloat(previewNote)} data-preview-float>
+                    {demo.floatAction}
+                  </button>
+                  <button ref={previewCloseRef} aria-label={a.settings.close} onClick={closePreview}>×</button>
+                </div>
+              </header>
+              <div className={s.previewContent} data-ocr-scanning={ocrState === "scanning" || undefined}>
+                {previewNote.kind==="image"
+                  ? <div className={s.previewImageWrap}><img src={previewNote.src} alt={previewNote.label}/>{ocrState === "scanning" && <span className={s.ocrScanLine} aria-hidden="true"/>}</div>
+                  : <p>{previewNote.text}</p>}
+              </div>
+              {previewNote.kind === "image" && ocrState === "done" && (
+                <div className={s.ocrResultBox} data-ocr-result>
+                  <div className={s.ocrResultHead}>
+                    <span>{demo.ocrResult}</span>
+                    <div className={s.ocrResultBtns}>
+                      <button type="button" onClick={copyOcrText}>{ocrCopied ? a.stage.copied : demo.ocrCopy}</button>
+                      <button type="button" className={s.ocrCollectBtn} onClick={collectOcrNote}>{demo.ocrCollect}</button>
+                    </div>
+                  </div>
+                  <pre className={s.ocrResultText}>{previewNote.ocrText || demo.ocrPhotoText}</pre>
+                </div>
+              )}
             </section>}
+
+            {floats.map((item) => (
+              <aside
+                key={item.id}
+                data-float-card={item.id}
+                className={s.floatCard}
+                style={{ left: item.x, top: item.y, opacity: FLOAT_OPACITIES[item.opacityIndex] }}
+                aria-label={demo.floatDragHint}
+              >
+                <header
+                  className={s.floatCardBar}
+                  onPointerDown={(e) => startFloatDrag(e, item)}
+                  onPointerMove={moveFloatDrag}
+                  onPointerUp={endFloatDrag}
+                  onPointerCancel={endFloatDrag}
+                >
+                  <span className={s.floatCardTitle}>{item.note.kind === "image" ? item.note.label : demo.floatAction}</span>
+                  <div className={s.floatCardBtns}>
+                    <button type="button" onClick={() => cycleFloatOpacity(item.id)} title={demo.floatOpacity} aria-label={demo.floatOpacity}>{Math.round(FLOAT_OPACITIES[item.opacityIndex] * 100)}%</button>
+                    <button type="button" onClick={() => closeFloat(item.id)} title={demo.floatClose} aria-label={demo.floatClose}>×</button>
+                  </div>
+                </header>
+                <div className={s.floatCardBody}>
+                  {item.note.kind === "image"
+                    ? <img src={item.note.src} alt={item.note.label} draggable={false} />
+                    : <p>{item.note.text}</p>}
+                </div>
+              </aside>
+            ))}
             <p className={`${s.notice} ${notice ? s.noticeOn : ""}`} role="status" aria-live="polite">{notice}</p>
 
             {!embedded && <>

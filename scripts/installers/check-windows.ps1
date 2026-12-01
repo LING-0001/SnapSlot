@@ -3,13 +3,13 @@ if ($env:CI -ne "true") { throw "Run this installer lifecycle check only on a cl
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $Version = (Get-Content -Raw (Join-Path $Root "release.json") | ConvertFrom-Json).version
 $Folder = Join-Path $Root "apps/website/public/downloads/v$Version"
-$Setup = Join-Path $Folder "SnapSlot-$Version-windows-x64-setup.exe"
+$Setup = Join-Path $Folder "RimNote-$Version-windows-x64-setup.exe"
 $Registration = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SnapSlot"
 if ((Test-Path $Registration) -or (Get-Process SnapSlot -ErrorAction SilentlyContinue)) { throw "An existing SnapSlot installation/session must not be touched by this check." }
 $Stage = Join-Path $env:RUNNER_TEMP ("SnapSlot Installer Check " + [guid]::NewGuid().ToString("N"))
 $Extracted = "$Stage-extracted"
-$DesktopLink = Join-Path ([Environment]::GetFolderPath("DesktopDirectory")) "SnapSlot.lnk"
-$StartLink = Join-Path ([Environment]::GetFolderPath("Programs")) "SnapSlot.lnk"
+$DesktopLink = Join-Path ([Environment]::GetFolderPath("DesktopDirectory")) "RimNote.lnk"
+$StartLink = Join-Path ([Environment]::GetFolderPath("Programs")) "RimNote.lnk"
 if ((Test-Path $DesktopLink) -or (Test-Path $StartLink)) { throw "Existing SnapSlot shortcuts must not be touched." }
 try {
     node (Join-Path $Root "scripts/verify-release.mjs")

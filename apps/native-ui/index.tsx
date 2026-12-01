@@ -1201,7 +1201,7 @@ function App() {
                       {editingPreview ? nc.cancel : nc.edit}
                     </button>
                   ) : (
-                    <button type="button" className="native-preview-btn" disabled={previewOcr?.loading} onClick={() => runOcr(preview.id)}>
+                    <button type="button" className="native-preview-btn native-preview-ocr-btn" disabled={previewOcr?.loading} onClick={() => runOcr(preview.id)}>
                       {previewOcr?.loading ? nc.ocrBusy : nc.ocr}
                     </button>
                   )}
@@ -1216,7 +1216,10 @@ function App() {
               <div className={s.previewContent} data-preview-content>
                 {preview.kind === "image" ? (
                   <>
-                    <img src={fullImages[preview.id] || preview.preview} alt={preview.title} />
+                    <div className={`native-preview-image-wrap${previewOcr?.loading ? " is-scanning" : ""}`}>
+                      <img src={fullImages[preview.id] || preview.preview} alt={preview.title} />
+                      {previewOcr?.loading && <span className="native-ocr-scan" aria-hidden="true" />}
+                    </div>
                     {previewOcr && !previewOcr.loading && (
                       <div className="native-ocr-box" data-ocr-result>
                         <div className="native-ocr-head">
@@ -1232,7 +1235,7 @@ function App() {
                               </button>
                               <button
                                 type="button"
-                                className="native-btn-ghost"
+                                className="native-btn-primary"
                                 onClick={() => {
                                   send({ type: "collectText", text: previewOcr.text! });
                                   closePreview();

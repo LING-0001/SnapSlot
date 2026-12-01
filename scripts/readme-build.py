@@ -294,8 +294,8 @@ def build(locale: str) -> str:
 <p align="center"><b>{t["tagline"]}</b><br>{t["sub"]}</p>
 
 <p align="center">
-  <a href="{DOWNLOADS}/SnapSlot-{VERSION}-macOS-universal.dmg"><b>{t["download_mac"]}</b></a> ·
-  <a href="{DOWNLOADS}/SnapSlot-{VERSION}-windows-x64-setup.exe"><b>{t["download_win"]}</b></a> ·
+  <a href="{DOWNLOADS}/RimNote-{VERSION}-macOS-universal.dmg"><b>{t["download_mac"]}</b></a> ·
+  <a href="{DOWNLOADS}/RimNote-{VERSION}-windows-x64-setup.exe"><b>{t["download_win"]}</b></a> ·
   <a href="{site}">{t["site"]}</a>
 </p>
 
@@ -342,7 +342,7 @@ npm run dev --prefix apps/website
 ```bash
 # {t["b_mac"]}
 ./scripts/build-macos.sh
-open artifacts/macos/SnapSlot.app
+open artifacts/macos/RimNote.app
 ```
 
 ```powershell
