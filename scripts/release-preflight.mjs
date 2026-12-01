@@ -8,7 +8,7 @@ const sha = process.env.GITHUB_SHA;
 if (!/^[a-f0-9]{40}$/.test(sha || '')) throw new Error('Invalid release source commit.');
 execFileSync('git', ['merge-base', '--is-ancestor', sha, 'origin/main'], { cwd: repositoryRoot });
 await access(`${repositoryRoot}/docs/releases/${tag}.md`);
-const response = await fetch(`https://api.github.com/repos/LING-0001/SnapSlot/releases/tags/${tag}`, { headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
+const response = await fetch(`https://api.github.com/repos/LING-0001/RimNote/releases/tags/${tag}`, { headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
 if (response.ok) {
   const release = await response.json();
   if (!release.draft || !/^[a-f0-9]{40}$/.test(release.target_commitish)) throw new Error(`${tag} already has a Release. Use a new version; published packages are never overwritten.`);

@@ -1,5 +1,5 @@
 export const releaseOwner = 'LING-0001';
-export const releaseRepository = 'LING-0001/SnapSlot';
+export const releaseRepository = 'LING-0001/RimNote';
 export function checkReleaseRequest({ repository, actor, triggeringActor = actor, branch, version }) {
   if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) throw new Error('Invalid release version.');
   if (repository !== releaseRepository || actor !== releaseOwner || triggeringActor !== releaseOwner) throw new Error('Only LING-0001 can release SnapSlot.');

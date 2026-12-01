@@ -133,7 +133,7 @@ try {
   }
   if (!(await readFile(path.join(unpacked, "$PLUGINSDIR/MicrosoftEdgeWebview2Setup.exe"))).equals(bootstrapperData)) throw new Error("Installer is missing its WebView2 bootstrapper");
 
-  const manifest = { version, tag: `v${version}`, githubReleases: "https://github.com/LING-0001/SnapSlot/releases", dependencies: { webview2Bootstrapper: { source: bootstrapperURL, sha256: createHash("sha256").update(bootstrapperData).digest("hex"), size: bootstrapperData.length } }, packages: {} };
+  const manifest = { version, tag: `v${version}`, githubReleases: "https://github.com/LING-0001/RimNote/releases", dependencies: { webview2Bootstrapper: { source: bootstrapperURL, sha256: createHash("sha256").update(bootstrapperData).digest("hex"), size: bootstrapperData.length } }, packages: {} };
   const sums = [];
   for (const [platform, file] of Object.entries(files)) {
     const data = await readFile(path.join(bundle, file));

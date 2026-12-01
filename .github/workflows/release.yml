@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   authorize:
-    if: github.repository == 'LING-0001/SnapSlot' && github.actor == 'LING-0001' && github.triggering_actor == 'LING-0001'
+    if: github.repository == 'LING-0001/RimNote' && github.actor == 'LING-0001' && github.triggering_actor == 'LING-0001'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.release.outputs.version }}

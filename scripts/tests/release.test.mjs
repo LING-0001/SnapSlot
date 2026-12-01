@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { checkReleaseRequest } from '../release-policy.mjs';
 import { fetchRelease, validateManifest } from '../fetch-release.mjs';
-const request = { repository: 'LING-0001/SnapSlot', actor: 'LING-0001', version: '1.2.0' };
+const request = { repository: 'LING-0001/RimNote', actor: 'LING-0001', version: '1.2.0' };
 test('only the owner can publish, including reruns; branch versions must match', () => {
   for (const branch of ['release', 'releasev1.2.0', 'release/v1.2.0']) assert.equal(checkReleaseRequest({ ...request, branch }), 'v1.2.0');
   for (const change of [{ actor: 'collaborator' }, { triggeringActor: 'collaborator' }, { repository: 'someone/SnapSlot' }, { branch: 'main' }, { branch: 'releasev1.3.0' }, { branch: 'releasev01.2.0' }, { version: '../outside' }]) assert.throws(() => checkReleaseRequest({ ...request, branch: 'release', ...change }));
@@ -51,12 +51,12 @@ async function publicationFixture(run) {
     for (let i = 0; i < 6; i++) { const file = path.join(root, `asset-${i}`); await writeFile(file, `release file ${i}`); files.push(file); }
     const sha = 'a'.repeat(40), state = { release: null, assets: [], branch: sha, uploads: 0, checks: 0 };
     const fetcher = async (url, options) => {
-      const route = new URL(url).pathname.replace('/repos/LING-0001/SnapSlot', '');
+      const route = new URL(url).pathname.replace('/repos/LING-0001/RimNote', '');
       const body = options.body && JSON.parse(options.body);
       if (route.startsWith('/git/ref/')) { state.checks++; return Response.json({ object: { sha: state.branch } }); }
       if (route.startsWith('/compare/')) return Response.json({ status: state.comparison || 'ahead' });
       if (route.startsWith('/releases/tags/')) return state.release ? Response.json(state.release) : new Response('', { status: 404 });
-      if (route === '/releases' && options.method === 'POST') { state.release = { ...body, id: 1, html_url: 'https://github.com/LING-0001/SnapSlot/releases/tag/v1.2.0' }; return Response.json(state.release); }
+      if (route === '/releases' && options.method === 'POST') { state.release = { ...body, id: 1, html_url: 'https://github.com/LING-0001/RimNote/releases/tag/v1.2.0' }; return Response.json(state.release); }
       if (route === '/releases/1/assets') return Response.json(state.assets);
       if (route === '/releases/1' && options.method === 'PATCH') { Object.assign(state.release, body); return Response.json(state.release); }
       throw new Error(`Unexpected publication API: ${route}`);

@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
-export async function publishRelease({ tag, sha, branch, token, files, notes, fetcher = fetch, upload = (paths, releaseTag, auth) => execFileSync('gh', ['release', 'upload', releaseTag, ...paths, '--clobber'], { stdio: 'inherit', env: { ...process.env, GH_TOKEN: auth, GH_REPO: 'LING-0001/SnapSlot' } }) }) {
-  const api = 'https://api.github.com/repos/LING-0001/SnapSlot';
+export async function publishRelease({ tag, sha, branch, token, files, notes, fetcher = fetch, upload = (paths, releaseTag, auth) => execFileSync('gh', ['release', 'upload', releaseTag, ...paths, '--clobber'], { stdio: 'inherit', env: { ...process.env, GH_TOKEN: auth, GH_REPO: 'LING-0001/RimNote' } }) }) {
+  const api = 'https://api.github.com/repos/LING-0001/RimNote';
   async function request(route, { method = 'GET', body, missing = false } = {}) {
     const response = await fetcher(`${api}${route}`, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
     if (missing && response.status === 404) return null;

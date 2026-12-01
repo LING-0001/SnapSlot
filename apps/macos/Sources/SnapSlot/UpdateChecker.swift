@@ -10,11 +10,11 @@ enum UpdateChecker {
         let message: String?
     }
 
-    private static let endpoint = URL(string: "https://api.github.com/repos/LING-0001/SnapSlot/releases/latest")!
+    private static let endpoint = URL(string: "https://api.github.com/repos/LING-0001/RimNote/releases/latest")!
 
     static func isAllowedExternalURL(_ raw: String) -> URL? {
         guard let url = URL(string: raw), url.scheme == "https", let host = url.host?.lowercased() else { return nil }
-        if host == "github.com" && url.path.hasPrefix("/LING-0001/SnapSlot") { return url }
+        if host == "github.com" && (url.path.hasPrefix("/LING-0001/RimNote") || url.path.hasPrefix("/LING-0001/SnapSlot")) { return url }
         if host == "snapslot.linglinglab.top" { return url }
         return nil
     }
@@ -37,7 +37,7 @@ enum UpdateChecker {
                 return
             }
             let releaseURL = (json["html_url"] as? String).flatMap { isAllowedExternalURL($0)?.absoluteString }
-                ?? "https://github.com/LING-0001/SnapSlot/releases"
+                ?? "https://github.com/LING-0001/RimNote/releases"
             if SemVer.isNewer(tag, than: currentVersion) {
                 finish(Outcome(status: "available", currentVersion: currentVersion, latestVersion: tag, releaseUrl: releaseURL, message: nil))
             } else {

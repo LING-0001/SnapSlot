@@ -2,7 +2,7 @@ import release from "../package.json";
 
 export const releaseVersion = process.env.NEXT_PUBLIC_SNAPSLOT_RELEASE_VERSION || release.version;
 if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(releaseVersion)) throw new Error('Invalid website download version');
-export const githubReleases = "https://github.com/LING-0001/SnapSlot/releases";
+export const githubReleases = "https://github.com/LING-0001/RimNote/releases";
 const base = `/downloads/v${releaseVersion}`;
 const macFile = `RimNote-${releaseVersion}-macOS-universal.dmg`;
 const windowsFile = `RimNote-${releaseVersion}-windows-x64-setup.exe`;

@@ -15,7 +15,7 @@ import re
 from functools import lru_cache
 
 root = Path(__file__).resolve().parent.parent
-REPO = "https://github.com/LING-0001/SnapSlot"
+REPO = "https://github.com/LING-0001/RimNote"
 EMAIL = "e1347605313@gmail.com"
 VERSION = json.loads((root / "release.json").read_text())["version"]
 DOWNLOADS = f"{REPO}/releases/download/v{VERSION}"
@@ -62,7 +62,7 @@ def committed_asset(relative: str):
                 ["git", "log", "-1", "--format=%H", "--", relative], cwd=root, text=True
             ).strip()
             if len(commit) == 40:
-                return f"https://raw.githubusercontent.com/LING-0001/SnapSlot/{commit}/{relative}"
+                return f"https://raw.githubusercontent.com/LING-0001/RimNote/{commit}/{relative}"
     except (subprocess.CalledProcessError, FileNotFoundError):
         pass
     # Uncommitted captures and source ZIPs still preview their own local files.

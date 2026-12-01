@@ -500,7 +500,7 @@ test('quick scratch note, preview navigation/editing/OCR, floating sticky mode, 
   expect(await page.evaluate(() => (window as any).commands.some((c: any) => c.type === 'checkUpdates'))).toBe(true);
   await page.evaluate(() => (window as any).emit({
     type: 'updateStatus',
-    value: { status: 'available', currentVersion: '1.1.3', latestVersion: 'v1.2.0', releaseUrl: 'https://github.com/LING-0001/SnapSlot/releases/tag/v1.2.0' },
+    value: { status: 'available', currentVersion: '1.1.3', latestVersion: 'v1.2.0', releaseUrl: 'https://github.com/LING-0001/RimNote/releases/tag/v1.2.0' },
   }));
   await expect(page.locator('[data-update-row]')).toContainText('v1.2.0');
   await page.getByRole('button', { name: '前往下载', exact: true }).click();

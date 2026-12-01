@@ -24,7 +24,7 @@ export async function verifyDownloaded(folder, version) {
   if ((await readFile(path.join(folder, 'SHA256SUMS.txt'), 'utf8')).trim().replace(/\r\n/g, '\n') !== sums.join('\n')) throw new Error('Downloaded checksum list mismatch.');
   return manifest;
 }
-export async function fetchRelease({ root = repositoryRoot, version, base = `https://github.com/LING-0001/SnapSlot/releases/download/v${version}`, fetcher = fetch } = {}) {
+export async function fetchRelease({ root = repositoryRoot, version, base = `https://github.com/LING-0001/RimNote/releases/download/v${version}`, fetcher = fetch } = {}) {
   if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) throw new Error('Invalid release version.');
   const downloads = path.join(root, 'apps/website/public/downloads'), destination = path.join(downloads, `v${version}`);
   try { await verifyDownloaded(destination, version); return destination; } catch {}
