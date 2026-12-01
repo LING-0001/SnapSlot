@@ -1,6 +1,6 @@
 {
   "en": {
-    "Quit SnapSlot": "Quit SnapSlot",
+    "Quit SnapSlot": "Quit RimNote",
     "Edit": "Edit",
     "Undo": "Undo",
     "Cut": "Cut",
@@ -15,7 +15,7 @@
     "err.invalidText": "Text must be nonempty and at most 64 KB.",
     "err.invalidImage": "The image could not be opened.",
     "err.unknownItem": "This note is no longer available.",
-    "err.accessibility": "Allow SnapSlot in System Settings → Privacy & Security → Accessibility, then use the shortcut again.",
+    "err.accessibility": "Allow RimNote in System Settings → Privacy & Security → Accessibility, then use the shortcut again.",
     "err.selectText": "Select the text you want to pin first.",
     "err.selectOrdinary": "Select ordinary text first.",
     "err.selectOtherApp": "Select text in another app first.",
@@ -33,7 +33,7 @@
     "err.updateFailed": "Could not check for updates."
   },
   "zh-Hans": {
-    "Quit SnapSlot": "退出快照贴",
+    "Quit SnapSlot": "退出边签",
     "Edit": "编辑",
     "Undo": "撤销",
     "Cut": "剪切",
@@ -48,7 +48,7 @@
     "err.invalidText": "纯文本不能为空，且上限为 64 KB。",
     "err.invalidImage": "无法打开这张图片。",
     "err.unknownItem": "这张便签已不存在。",
-    "err.accessibility": "请在系统设置 → 隐私与安全性 → 辅助功能中允许 SnapSlot，然后再按快捷键。",
+    "err.accessibility": "请在系统设置 → 隐私与安全性 → 辅助功能中允许 RimNote，然后再按快捷键。",
     "err.selectText": "请先选中需要收取的文字。",
     "err.selectOrdinary": "请先选中普通文字（不支持密码框）。",
     "err.selectOtherApp": "请先在其他应用中选中文字。",
@@ -66,7 +66,7 @@
     "err.updateFailed": "检查更新失败，请稍后重试。"
   },
   "zh-Hant": {
-    "Quit SnapSlot": "結束快照貼",
+    "Quit SnapSlot": "結束邊籤",
     "Edit": "編輯",
     "Undo": "還原",
     "Cut": "剪下",
@@ -81,7 +81,7 @@
     "err.invalidText": "純文字不能為空，且上限為 64 KB。",
     "err.invalidImage": "無法開啟這張圖片。",
     "err.unknownItem": "這張便箋已不存在。",
-    "err.accessibility": "請在系統設定 → 隱私權與安全性 → 輔助使用中允許 SnapSlot，再按一次快捷鍵。",
+    "err.accessibility": "請在系統設定 → 隱私權與安全性 → 輔助使用中允許 RimNote，再按一次快捷鍵。",
     "err.selectText": "請先選取要收取的文字。",
     "err.selectOrdinary": "請先選取一般文字（不支援密碼欄）。",
     "err.selectOtherApp": "請先在其他應用程式中選取文字。",
@@ -99,7 +99,7 @@
     "err.updateFailed": "無法檢查更新，請稍後再試。"
   },
   "ja": {
-    "Quit SnapSlot": "SnapSlot を終了",
+    "Quit SnapSlot": "RimNote を終了",
     "Edit": "編集",
     "Undo": "取り消す",
     "Cut": "カット",
@@ -114,7 +114,7 @@
     "err.invalidText": "テキストは空にできず、上限は 64 KB です。",
     "err.invalidImage": "画像を開けませんでした。",
     "err.unknownItem": "このメモは利用できません。",
-    "err.accessibility": "システム設定 → プライバシーとセキュリティ → アクセシビリティで SnapSlot を許可してから再度お試しください。",
+    "err.accessibility": "システム設定 → プライバシーとセキュリティ → アクセシビリティで RimNote を許可してから再度お試しください。",
     "err.selectText": "先にピン留めしたいテキストを選択してください。",
     "err.selectOrdinary": "通常のテキストを選択してください。",
     "err.selectOtherApp": "先にほかのアプリでテキストを選択してください。",
@@ -132,7 +132,7 @@
     "err.updateFailed": "アップデートを確認できませんでした。"
   },
   "ko": {
-    "Quit SnapSlot": "SnapSlot 종료",
+    "Quit SnapSlot": "RimNote 종료",
     "Edit": "편집",
     "Undo": "실행 취소",
     "Cut": "잘라내기",
@@ -147,7 +147,7 @@
     "err.invalidText": "텍스트는 비어 있을 수 없으며 최대 64 KB입니다.",
     "err.invalidImage": "이미지를 열 수 없습니다.",
     "err.unknownItem": "이 메모를 더 이상 사용할 수 없습니다.",
-    "err.accessibility": "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 SnapSlot을 허용한 뒤 다시 시도하세요.",
+    "err.accessibility": "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 RimNote을 허용한 뒤 다시 시도하세요.",
     "err.selectText": "먼저 고정할 텍스트를 선택하세요.",
     "err.selectOrdinary": "일반 텍스트를 선택하세요.",
     "err.selectOtherApp": "먼저 다른 앱에서 텍스트를 선택하세요.",
@@ -165,7 +165,7 @@
     "err.updateFailed": "업데이트를 확인할 수 없습니다."
   },
   "es": {
-    "Quit SnapSlot": "Salir de SnapSlot",
+    "Quit SnapSlot": "Salir de RimNote",
     "Edit": "Editar",
     "Undo": "Deshacer",
     "Cut": "Cortar",
@@ -180,7 +180,7 @@
     "err.invalidText": "El texto no puede estar vacío y el límite es 64 KB.",
     "err.invalidImage": "No se pudo abrir la imagen.",
     "err.unknownItem": "Esta nota ya no está disponible.",
-    "err.accessibility": "Permite SnapSlot en Ajustes del Sistema → Privacidad y seguridad → Accesibilidad y vuelve a pulsar el atajo.",
+    "err.accessibility": "Permite RimNote en Ajustes del Sistema → Privacidad y seguridad → Accesibilidad y vuelve a pulsar el atajo.",
     "err.selectText": "Selecciona primero el texto que quieres fijar.",
     "err.selectOrdinary": "Selecciona texto normal primero.",
     "err.selectOtherApp": "Selecciona primero texto en otra aplicación.",

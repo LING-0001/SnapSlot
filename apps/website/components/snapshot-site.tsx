@@ -1,21 +1,21 @@
 'use client';
 import LanguageMenu from '@linglinglab/web-ui/language-menu';
-import BackToTop from '@linglinglab/web-ui/back-to-top';
 import {Apple} from '@linglinglab/web-ui/showcase-icons';
 import type {Locale} from '@/lib/locales';
 import {downloads} from '@/lib/releases';
 import {Home,GitHubMark} from './home';
-import {type MouseEvent,type KeyboardEvent} from 'react';
+import {useEffect,useState,type MouseEvent,type KeyboardEvent} from 'react';
 import {useDesktopPlatform} from '@/lib/client-platform';
 import {snapshotCopy,snapshotDeviceCopy} from '@/lib/snapshot-copy';
 import {landingDemoCopy} from '@/lib/landing-demo-copy';
 import {referenceCopy} from '@/lib/reference-copy';
 function Windows(){return <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m3 5 8-1v8H3zm10-1.3L22 2v10h-9zM3 14h8v8l-8-1zm10 0h9v10l-9-1.7z"/></svg>}
 function Symbol({kind}:{kind:number}){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind===0?<><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4"/><path d="m4 18 5-6 4 4 3-3 4 5"/></>:kind===1?<><path d="M9 18h6m-6 3h6M8 14a7 7 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z"/></>:<><rect x="5" y="2" width="15" height="20" rx="3"/><path d="M9 7h7M9 12h7M9 17h4"/></>}</svg>}
-function Chevron(){return <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>}
 function DownloadIcon(){return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>}
 export default function SnapshotSite({locale}:{locale:Locale}){
  const [platform,setDownloadPlatform]=useDesktopPlatform();
+ const [showTop,setShowTop]=useState(false);
+ useEffect(()=>{const onScroll=()=>setShowTop(window.scrollY>360);onScroll();window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
  const downloadPlatform=platform??'win';
  const r=referenceCopy[locale];
  const t=snapshotCopy[locale],d=snapshotDeviceCopy[locale],info=landingDemoCopy[locale],home=`${process.env.NEXT_PUBLIC_HOME_URL||'https://linglinglab.top'}/${locale}/`;
@@ -36,7 +36,7 @@ export default function SnapshotSite({locale}:{locale:Locale}){
  return <div className="ll-page ss-site" onClick={scrollSection}>
   <a className="ll-skip" href="#desktop">{d.experience}</a>
   <header className="ll-nav"><div className="ll-shell">
-   <a id="snapshot-brand" className="ll-brand ll-product-brand" href={`/${locale}/`}><img src="/brand/current/snapslot.png" width="56" height="56" alt=""/><span>{t.name}{locale.startsWith('zh')&&<small>Snapshot Pin</small>}</span></a>
+   <a id="snapshot-brand" className="ll-brand ll-product-brand" href={`/${locale}/`}><img src="/brand/current/snapslot.png" width="56" height="56" alt=""/><span>{t.name}{locale.startsWith('zh')&&<small>RimNote</small>}</span></a>
    <nav aria-label={t.scenes}><a className="ss-nav-scenes" href="#features">{t.scenes}</a><a className="ss-nav-download" href="#downloads">{r.navDownload}</a><a className="ss-github" href="https://github.com/LING-0001/SnapSlot" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubMark size={21}/></a><LanguageMenu locale={locale} ariaLabel={t.language}/></nav>
   </div></header>
   <main>
@@ -54,7 +54,7 @@ export default function SnapshotSite({locale}:{locale:Locale}){
     <noscript><style>{'.ss-download-choice{display:none}'}</style><p className="ss-no-script-download"><a href={downloads.mac.href} download={downloads.mac.filename}>{d.mac}</a> · macOS 13+ · Apple Silicon / Intel</p><p className="ss-no-script-download"><a href={downloads.win.href} download={downloads.win.filename}>{d.win}</a> · {info.windowsSystem} · {info.requirements}<a href="https://developer.microsoft.com/microsoft-edge/webview2/#download">{info.runtimeHelp}</a></p></noscript>
    </section>
   </main>
-  <footer className="ll-shell ll-footer ss-footer"><div><a className="ll-brand" href={home}><img src="/brand/current/lingling.png" width="44" height="44" alt=""/><span>LingLing</span></a><p className="ss-copyright">© {new Date().getFullYear()} LingLing.</p></div><nav className="ll-footer-links" aria-label={t.support}><a href={home}>{t.back}</a><a href="mailto:e1347605313@gmail.com">{t.support}</a><a href="https://github.com/LING-0001/SnapSlot" target="_blank" rel="noopener noreferrer">GitHub</a></nav></footer>
-  <BackToTop label={t.top} imageSrc="/brand/current/snapslot.png" focusTargetId="snapshot-brand"/>
+  <footer className="ll-shell ll-footer ss-footer"><div><a className="ll-brand" href={home}><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="currentColor"/><ellipse cx="14" cy="14" rx="12.2" ry="4.4" transform="rotate(-24 14 14)" stroke="currentColor" strokeWidth="1.8"/></svg><span>LingLingLab</span></a><p className="ss-copyright">© {new Date().getFullYear()} LingLingLab.</p></div><nav className="ll-footer-links" aria-label={t.support}><a href={home}>{t.back}</a><a href="mailto:e1347605313@gmail.com">{t.support}</a><a href="https://github.com/LING-0001/SnapSlot" target="_blank" rel="noopener noreferrer">GitHub</a></nav></footer>
+  <button type="button" className={`ss-top-btn${showTop?' is-visible':''}`} tabIndex={showTop?0:-1} aria-hidden={!showTop} aria-label={t.top} onClick={()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.getElementById('snapshot-brand')?.focus({preventScroll:true})}}>↑</button>
  </div>
 }

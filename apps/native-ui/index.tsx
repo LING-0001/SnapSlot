@@ -801,7 +801,7 @@ function App() {
     <main className={`${s.page} ${s.embedded} native-page`} data-skin={appearance}>
       <div className={`${s.stage} native-surface`} data-os={mac ? "mac" : "win"} data-mode={mode} data-density="regular">
         {mode === "tray" ? (
-          <div className={`${s.trayMenu} native-menu`} role="menu" aria-label="SnapSlot" onKeyDown={navigateMenu}>
+          <div className={`${s.trayMenu} native-menu`} role="menu" aria-label="RimNote" onKeyDown={navigateMenu}>
             <button role="menuitem" onClick={() => send({ type: "openPreferences" })}>
               <span className={s.check} />
               {a.menu.settings}

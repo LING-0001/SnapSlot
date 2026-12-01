@@ -112,7 +112,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
     var cardHitAreas: [(center:NSPoint,size:NSSize,angle:Double)] = []
     var arming = false
     var appearance = "glass"
-    var currentVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.4" }
+    var currentVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.5" }
     var allViews: [NativeWebView] { [web,settingsWeb,trayWeb].compactMap{$0} }
     var status: NSStatusItem?
     var statusSymbolPinned:Bool?
@@ -186,7 +186,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
             panel.acceptsMouseMovedEvents=true
             panel.backgroundColor = .clear;panel.isOpaque=false;panel.hasShadow=false;panel.appearance=NSAppearance(named:.aqua)
             panel.level = .statusBar;panel.collectionBehavior=[.canJoinAllSpaces,.fullScreenAuxiliary,.ignoresCycle]
-            panel.isReleasedWhenClosed=false;panel.title="SnapSlot";panel.delegate=self
+            panel.isReleasedWhenClosed=false;panel.title="RimNote";panel.delegate=self
             let surface=NSView(frame:panel.contentView!.bounds);surface.autoresizingMask=[.width,.height]
             web=makeWebView(mode:"rail");web.frame=surface.bounds;web.autoresizingMask=[.width,.height];surface.addSubview(web)
             dropView=DropTargetView(frame:surface.bounds);dropView.autoresizingMask=[.width,.height]
@@ -835,7 +835,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         guard let front=NSWorkspace.shared.frontmostApplication else{return}
         let options=[kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String:true] as CFDictionary
         guard AXIsProcessTrustedWithOptions(options) else {
-            selectionError(label("err.accessibility","请在系统设置 → 隐私与安全性 → 辅助功能中允许 SnapSlot，然后再按快捷键。"));return
+            selectionError(label("err.accessibility","请在系统设置 → 隐私与安全性 → 辅助功能中允许 RimNote，然后再按快捷键。"));return
         }
         var focused:CFTypeRef?
         let application=AXUIElementCreateApplication(front.processIdentifier)
@@ -963,13 +963,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         status?.isVisible=true
         statusSymbolPinned=nil
         status?.button?.imagePosition = .imageOnly;status?.button?.imageScaling = .scaleNone
-        status?.button?.toolTip="SnapSlot · 快照贴";status?.button?.setAccessibilityLabel("SnapSlot 快照贴")
+        status?.button?.toolTip="边签 · RimNote";status?.button?.setAccessibilityLabel("边签 RimNote")
         updateStatusIndicator()
         status?.button?.setAccessibilityIdentifier("SnapSlot.MenuBar")
         status?.menu=nil;status?.button?.target=self;status?.button?.action=#selector(toggleTray)
         status?.button?.sendAction(on:[.leftMouseUp,.rightMouseUp])
         let menu=controlsMenu(includeShow:false,includeQuit:true)
-        let main=NSMenu(),applicationItem=NSMenuItem(title:"SnapSlot",action:nil,keyEquivalent:"")
+        let main=NSMenu(),applicationItem=NSMenuItem(title:"RimNote",action:nil,keyEquivalent:"")
         let applicationMenu=menu.copy() as! NSMenu
         if let quit=applicationMenu.items.last {quit.keyEquivalent="q"}
         applicationItem.submenu=applicationMenu;main.addItem(applicationItem)
@@ -987,7 +987,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         item(label("Settings","设置")+"…",#selector(openPreferences));menu.addItem(.separator())
         item(label("Automatically collect clipboard images","自动收取剪贴板图片"),#selector(toggleImageIntake),state:preferences.value.collectImages ? .on:.off)
         item(label("Pin notes","固定便签"),#selector(togglePinned),state:pinned ? .on:.off)
-        if includeQuit {menu.addItem(.separator());item(label("Quit SnapSlot","退出快照贴"),#selector(quit))}
+        if includeQuit {menu.addItem(.separator());item(label("Quit SnapSlot","退出边签"),#selector(quit))}
         return menu
     }
     func applicationDockMenu(_ sender:NSApplication) -> NSMenu? {

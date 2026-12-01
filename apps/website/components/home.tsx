@@ -642,8 +642,8 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
   return <div className={`${s.page} ${embedded ? s.embedded : ""}`} data-skin={skin}>
     <header className={s.nav}>
       <div className={s.navInner}>
-        <a href="#top" onClick={scrollSection} className={s.brand}><Mark size={22}/>SnapSlot{t.name && <small>{t.name}</small>}</a>
-        <nav aria-label="SnapSlot">
+        <a href="#top" onClick={scrollSection} className={s.brand}><Mark size={22}/>RimNote{t.name && <small>{t.name}</small>}</a>
+        <nav aria-label="RimNote">
           <a href={`${process.env.NEXT_PUBLIC_HOME_URL||"https://linglinglab.top"}/${locale}/`}>{moreTools}</a>
           <a href="#features" onClick={scrollSection}>{t.nav.features}</a>
           <a href={GITHUB} target="_blank" rel="noopener" className={s.navIcon} aria-label="GitHub"><GitHubMark/></a>
@@ -868,7 +868,7 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
                 <span className={s.tray}>{running && trayButton}<Glyphs/><span className={s.clock}>{clock}</span></span>
               </div>}
 
-            {menu && <div ref={menuRef} className={s.trayMenu} style={menuPosition ? {...menuPosition,right:"auto",bottom:"auto"} : undefined} role="menu" aria-label="SnapSlot" onKeyDown={navigateMenu}>
+            {menu && <div ref={menuRef} className={s.trayMenu} style={menuPosition ? {...menuPosition,right:"auto",bottom:"auto"} : undefined} role="menu" aria-label="RimNote" onKeyDown={navigateMenu}>
               <button role="menuitem" onClick={openSettings}><span className={s.check}/>{a.menu.settings}</button>
               <hr/>
               <button role="menuitemcheckbox" aria-checked={intake} onClick={() => { closeMenu(); toggleIntake(); }}><span className={s.check}>{intake ? "✓" : ""}</span>{a.menu.intake}</button>
@@ -952,13 +952,13 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
     <footer className={s.footer}>
       <div className={s.footerInner}>
         <Mark size={44}/>
-        <p className={s.footerName}>SnapSlot{t.name && <small>{t.name}</small>}</p>
+        <p className={s.footerName}>RimNote{t.name && <small>{t.name}</small>}</p>
         <p className={s.footerTagline}>{t.footer.tagline}</p>
         <nav className={s.footerLinks} aria-label={t.footer.contact}>
           <a href={githubReleases} target="_blank" rel="noopener"><GitHubMark size={15}/>GitHub Releases</a>
           <a href={`mailto:${EMAIL}`} title={t.footer.contact}><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.3"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/></svg>{EMAIL}</a>
         </nav>
-        <p className={s.legal}>© 2026 SnapSlot · {t.footer.license} · {t.get.meta}</p>
+        <p className={s.legal}>© 2026 RimNote · {t.footer.license} · {t.get.meta}</p>
       </div>
     </footer>
 

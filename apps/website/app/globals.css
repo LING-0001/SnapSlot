@@ -1,21 +1,114 @@
 @import '@linglinglab/web-ui/showcase.css';
 @import '@linglinglab/web-ui/foundation.css';
 @import '../components/snapshot-site.css';
-/* Shared document reset. Product styling lives in home.module.css. */
-:root { --font-latin: "Inter Tight"; --font-han: "Noto Sans SC"; }
-* { box-sizing: border-box; }
-html { overscroll-behavior-x: none; scroll-behavior: smooth; scroll-padding-top: 104px; }
-body { overscroll-behavior-x: none; margin: 0; background: #fff; color: #1d1d1f; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-button, input, select, textarea { font: inherit; }
-button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-button, summary { cursor: pointer; }
-button { color: inherit; border: 0; background: none; }
-button:disabled { cursor: default; }
-a { color: inherit; text-decoration: none; }
-p { margin: 0; text-wrap: pretty; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-::selection { background: #b3d7ff; }
-@media (prefers-reduced-motion: reduce) { html { overscroll-behavior-x: none; scroll-behavior: auto; } }
 
-/* Portal controls must inherit the same approved theme as the page itself. */
-:root{--ll-ink:#171824;--ll-muted:#626774;--ll-violet:#6c4dff;--ll-blue:#6c4dff;--ll-line:#e8eaf0;--ll-soft:#f8f9fb;--brand-language-ink:#171824;--brand-language-accent:#6c4dff;--brand-language-hover:#f2eeff;--brand-language-line:#e8eaf0}
+/* Shared document reset. Embedded desktop simulation styling lives in home.module.css. */
+:root {
+  --font-latin: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-han: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overscroll-behavior-x: none;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  background: #09090b;
+  color: #f4f4f6;
+}
+
+body {
+  overscroll-behavior-x: none;
+  margin: 0;
+  background: #09090b;
+  color: #f4f4f6;
+  font-family: var(--font-latin), var(--font-han), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+button {
+  color: inherit;
+  border: 0;
+  background: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgba(166, 240, 34, 0.28);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    overscroll-behavior-x: none;
+    scroll-behavior: auto;
+  }
+}
+
+/* Portal controls inherit the obsidian + electric-lime flagship theme. */
+:root {
+  --ll-ink: #f7f6f3;
+  --ll-muted: #93949d;
+  --ll-violet: #a6f022;
+  --ll-blue: #a6f022;
+  --ll-line: rgba(255, 255, 255, 0.12);
+  --ll-soft: rgba(255, 255, 255, 0.06);
+  --brand-language-ink: #f7f6f3;
+  --brand-language-accent: #a6f022;
+  --brand-language-hover: rgba(166, 240, 34, 0.14);
+  --brand-language-line: rgba(255, 255, 255, 0.14);
+}
+
+[data-radix-popper-content-wrapper] {
+  z-index: 300 !important;
+}
+
+[data-radix-popper-content-wrapper] [role="menu"] {
+  background: rgba(18, 18, 22, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(20px);
+  color: #f7f6f3 !important;
+}

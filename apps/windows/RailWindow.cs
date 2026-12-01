@@ -97,7 +97,7 @@ public sealed class RailWindow : Window
     {
         this.testing = testing;
         var asmVersion = Assembly.GetExecutingAssembly().GetName().Version;
-        currentVersion = asmVersion is not null ? $"{asmVersion.Major}.{asmVersion.Minor}.{Math.Max(0, asmVersion.Build)}" : "1.1.4";
+        currentVersion = asmVersion is not null ? $"{asmVersion.Major}.{asmVersion.Minor}.{Math.Max(0, asmVersion.Build)}" : "1.1.5";
         menuCopy = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(File.ReadAllText(Path.Combine(uiRoot, "menus.json")))!;
         appData = testing ? Path.Combine(App.SessionDirectory, "Settings") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SnapSlot");
         collectImages = !File.Exists(Path.Combine(appData, "image-intake-off"));
@@ -110,7 +110,7 @@ public sealed class RailWindow : Window
         Strings.Locale = locale;
         var savedLook = Path.Combine(appData, "appearance.txt");
         if (File.Exists(savedLook) && new[] { "glass", "paper", "graphite" }.Contains(File.ReadAllText(savedLook))) appearance = File.ReadAllText(savedLook);
-        Title = "SnapSlot";
+        Title = "RimNote";
         WindowStyle = WindowStyle.None;
         AllowsTransparency = true;
         Background = Brushes.Transparent;
@@ -146,7 +146,7 @@ public sealed class RailWindow : Window
             }
             catch (Exception ex)
             {
-                System.Windows.MessageBox.Show(ex.Message + "\nInstall Microsoft Edge WebView2 Runtime to run SnapSlot.", "SnapSlot");
+                System.Windows.MessageBox.Show(ex.Message + "\nInstall Microsoft Edge WebView2 Runtime to run RimNote.", "RimNote");
                 Application.Current.Shutdown(1);
             }
         };
@@ -284,7 +284,7 @@ public sealed class RailWindow : Window
     {
         var win = new Window
         {
-            Title = "SnapSlot",
+            Title = "RimNote",
             Width = 340,
             Height = 260,
             Left = -10000,
@@ -1225,7 +1225,7 @@ public sealed class RailWindow : Window
     private Task PrepareTrayMenuAsync() => trayMenuPreparation ??= PrepareTrayMenuCoreAsync();
     private async Task PrepareTrayMenuCoreAsync()
     {
-        var window = new Window { Title = Label("SnapSlot"), Width = 232, Height = 158, WindowStartupLocation = WindowStartupLocation.Manual, Background = Brushes.Transparent, WindowStyle = WindowStyle.None, AllowsTransparency = true, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, ShowActivated = false, Topmost = true };
+        var window = new Window { Title = "RimNote", Width = 232, Height = 158, WindowStartupLocation = WindowStartupLocation.Manual, Background = Brushes.Transparent, WindowStyle = WindowStyle.None, AllowsTransparency = true, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, ShowActivated = false, Topmost = true };
         var view = new WebView { DefaultBackgroundColor = Drawing.Color.Transparent };
         view.SizeChanged += (_, _) => view.Clip = new RectangleGeometry(new Rect(0, 0, view.ActualWidth, view.ActualHeight), 12, 12);
         window.Content = view;
@@ -1266,7 +1266,7 @@ public sealed class RailWindow : Window
 
     private void SetupTray()
     {
-        tray = new Forms.NotifyIcon { Text = "SnapSlot" };
+        tray = new Forms.NotifyIcon { Text = "边签 · RimNote" };
         var file = Path.Combine(AppContext.BaseDirectory, "SnapSlot.ico");
         // Start with the high-resolution master-derived frame, then fit its visible
         // artwork to the tray metric instead of preserving application-icon padding.
