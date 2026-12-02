@@ -1,12 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import LanguageMenu from "@linglinglab/web-ui/language-menu";
 import { locales, localeNames, type Locale } from "@/lib/locales";
 import { fill, homeCopy } from "@/lib/home-copy";
 import { demoCopy } from "@/lib/demo-copy";
 import { navigateMenu } from "@/lib/menu-navigation";
-import { downloads, githubReleases } from "@/lib/releases";
 import s from "./home.module.css";
 import {Apple} from "@linglinglab/web-ui/showcase-icons";
 import {desktopFiles,desktopPhotos} from "@/lib/desktop-assets";
@@ -33,8 +31,6 @@ const DWELL_MS = 500;
 const GRACE_MS = 450;
 const PEEK_MS = 4000;
 const DRAG_TYPE = "application/x-snapslot-note";
-const GITHUB = "https://github.com/LING-0001/RimNote";
-const EMAIL = "e1347605313@gmail.com";
 const ART = desktopPhotos;
 const SKINS: Skin[] = ["glass", "paper", "graphite"];
 // Guided steps, in order: reveal from the edge, collect an image, use a note, open the menu.
@@ -691,59 +687,24 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
     else if (coachSide === "above" && coachBox.y - 12 - height < 8) coachSide = "below";
   }
 
-  const [backVisible,setBackVisible]=useState(false);
-  useEffect(()=>{const update=()=>setBackVisible(window.scrollY>120);window.addEventListener("scroll",update,{passive:true});return()=>window.removeEventListener("scroll",update)},[]);
-  const websiteDownloads=downloads;
-  const moreTools = {en:"More tools", "zh-Hans":"更多工具", "zh-Hant":"更多工具", ja:"ほかのツール", ko:"다른 도구", es:"Más herramientas"}[locale];
-  const scrollSection = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById(event.currentTarget.hash.slice(1));
-    if (!target) return;
-    event.preventDefault();
-    if(event.currentTarget.hash==="#top"){window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});return;}
-    target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"start"});
-  };
-  const Main = embedded ? "div" : "main";
-  return <div className={`${s.page} ${embedded ? s.embedded : ""}`} data-skin={skin}>
-    <header className={s.nav}>
-      <div className={s.navInner}>
-        <a href="#top" onClick={scrollSection} className={s.brand}><Mark size={22}/>RimNote{t.name && <small>{t.name}</small>}</a>
-        <nav aria-label="RimNote">
-          <a href={`${process.env.NEXT_PUBLIC_HOME_URL||"https://linglinglab.top"}/${locale}/`}>{moreTools}</a>
-          <a href="#features" onClick={scrollSection}>{t.nav.features}</a>
-          <a href={GITHUB} target="_blank" rel="noopener" className={s.navIcon} aria-label="GitHub"><GitHubMark/></a>
-          <LanguageMenu locale={locale} ariaLabel={t.nav.language}/>
-        </nav>
-      </div>
-    </header>
-
+  return <div className={`${s.page} ${s.embedded}`} data-skin={skin}>
     <div className={`${s.island} ${island && !stageVisible ? s.islandOn : ""}`} role="status" aria-live="polite">
       {island && <>
         {island.kind === "image"
           ? <span className={s.islandThumb} style={{ backgroundImage: `url("${island.src}")` }}/>
           : <span className={s.islandThumb + " " + s.islandText}>Aa</span>}
         <span>{fill(t.island, notes.length)}</span>
-        {embedded && <button type="button" onClick={()=>{showNotes();stageRef.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}}>{guide.view}</button>}
+        <button type="button" onClick={()=>{showNotes();stageRef.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}}>{guide.view}</button>
       </>}
     </div>
 
-    <Main id="top" className={s.main}>
+    <div id="top" className={s.main}>
       <div className={s.fold} data-os={platform ?? undefined} data-platform-ready={platformReady ? "true" : undefined} style={{visibility:platform?undefined:"hidden"}}>
-        <section className={s.hero}>
-          <div className={s.heroCopy}><h1>{t.headline}</h1>
-          <p className={s.sub}>{t.sub}</p>
-          <div id={embedded ? undefined : "downloads"} className={s.ctas}>
-            <a href={websiteDownloads[os].href} download={websiteDownloads[os].filename} title={downloads[os].title} className={s.buttonPrimary}>{mac ? t.get.mac : t.get.win}</a>
-            <a href={websiteDownloads[mac ? "win" : "mac"].href} download={websiteDownloads[mac ? "win" : "mac"].filename} title={downloads[mac ? "win" : "mac"].title} className={s.buttonSecondary}>{mac ? t.get.win : t.get.mac}</a>
-          </div></div>
-          <img className={s.heroScene} src="/brand/snapslot-scene.webp" width="1200" height="720" alt="" fetchPriority="high"/>
-        </section>
-
-        <div className={s.demoBar} role="group" aria-label={embedded ? info.label : demo.title}>
-          <span className={s.demoTitle}>{embedded ? info.label : demo.title}</span>{embedded && <span className={s.scopeInline}>{info.scope}</span>}
+        <div className={s.demoBar} role="group" aria-label={info.label}>
+          <span className={s.demoTitle}>{info.label}</span><span className={s.scopeInline}>{info.scope}</span>
           <div className={s.platforms} role="group" aria-label={demo.platforms}>
             {(["mac", "win"] as const).map((item) => <button key={item} aria-pressed={platform === item} onClick={() => { setOs(item); setMenu(false); setPreviewNote(null); }} aria-controls="stage">{item === "win" ? "Windows" : "macOS"}</button>)}
           </div>
-          {!embedded && <button className={s.demoReveal} disabled={!running} onClick={showNotes} aria-controls="stage">{demo.reveal}</button>}
           <button className={s.replay} onClick={replay} title={demo.replay} aria-label={demo.replay}>
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 5a5.2 5.2 0 1 1-.1 5M3 1.8V5h3.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg><span>{demo.replay}</span>
           </button>
@@ -918,15 +879,6 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
             ))}
             <p className={`${s.notice} ${notice ? s.noticeOn : ""}`} role="status" aria-live="polite">{notice}</p>
 
-            {!embedded && <>
-            <div className={s.files}>
-              {files.map(({filename:name}, index) => <button key={name} className={s.file} data-coach={index === 0 ? "file" : undefined} onClick={(e) => copyFile(e.currentTarget.querySelector("span")!, index)} aria-label={t.stage.copyFile + name} title={name}>
-                <span className={s.fileThumb} style={{ backgroundImage: `url("${ART[index]}")` }}/>
-                <span className={s.fileName}>{files[index].label}</span>
-              </button>)}
-            </div>
-            </>}
-
             <div
               ref={docRef}
               data-coach="drag"
@@ -1025,69 +977,10 @@ export function Home({ locale, embedded = false }: { locale: Locale; embedded?: 
           </div>
         </section>
       </div>
-
-      {embedded ? null : <>
-      <section className={s.bento} id={embedded ? undefined : "features"}>
-        <article className={`${s.tile} ${s.tileDark} ${s.wide}`} data-demo-selection>
-          <h2>{embedded ? guide.title : <>{t.bento.selectTitle[0]}<br/>{t.bento.selectTitle[1]}</>}</h2>
-          {embedded && <p className={s.guideHint}>{guide.hint}</p>}
-          <p className={s.selectable} data-selectable>{t.bento.selectLine}</p>
-          <p className={s.tileFoot}>{t.bento.selectFoot} <Keys keys={[...mod, "T"]}/></p>
-        </article>
-
-        {embedded && <article className={`${s.tile} ${s.shortcutGuide}`}>
-          <h2>{guide.shortcuts}</h2><p className={s.guideHint}>{guide.keyboard}</p>
-          <dl className={s.shortcutList}><div><dt>{guide.zoom}</dt><dd><Keys keys={["Space"]}/></dd></div>
-            <div><dt>{a.settings.pinText}</dt><dd><Keys keys={[...mod,"T"]}/></dd></div>
-            <div><dt>{a.settings.openNotes}</dt><dd><Keys keys={[...mod,"Space"]}/></dd></div>
-            <div><dt>{guide.switchNote}</dt><dd><Keys keys={["←","→"]}/></dd></div>
-            <div><dt>{guide.removeNote}</dt><dd><Keys keys={["Delete"]}/></dd></div>
-            <div><dt>{guide.hide}</dt><dd><Keys keys={["Esc"]}/></dd></div>
-          </dl>
-        </article>}
-
-        <article className={s.tile} data-reveal>
-          <h2>{notes.length}<small> / 30</small></h2>
-          <div className={s.meter} aria-label={fill(t.bento.capacityLabel, notes.length)}>
-            {Array.from({ length: CAPACITY }, (_, i) => <i key={i} className={i < notes.length ? s.meterOn : ""}/>)}
-          </div>
-          <p className={s.tileFoot}>{t.bento.capacityFoot}</p>
-        </article>
-
-        <article className={s.tile} data-reveal>
-          <h2>{t.bento.skinTitle}</h2>
-          <div className={s.skins} role="radiogroup" aria-label={t.bento.skinTitle}>
-            {SKINS.map((option, i) => <button key={option} role="radio" aria-checked={skin === option} className={`${s.skin} ${skin === option ? s.skinOn : ""}`} data-swatch={option} onClick={() => setSkin(option)}>
-              <span/>{t.skins[i]}
-            </button>)}
-          </div>
-          <p className={s.tileFoot}>{t.bento.skinFoot}</p>
-        </article>
-
-        <article className={`${s.tile} ${s.wide} ${s.tilePrivacy}`} data-reveal>
-          <h2>{t.bento.privacyTitle[0]}<br/>{t.bento.privacyTitle[1]}</h2>
-          <p className={s.tileFoot}>{t.bento.privacyFoot}</p>
-        </article>
-      </section>
-      </>}
-    </Main>
-
-    <footer className={s.footer}>
-      <div className={s.footerInner}>
-        <Mark size={44}/>
-        <p className={s.footerName}>RimNote{t.name && <small>{t.name}</small>}</p>
-        <p className={s.footerTagline}>{t.footer.tagline}</p>
-        <nav className={s.footerLinks} aria-label={t.footer.contact}>
-          <a href={githubReleases} target="_blank" rel="noopener"><GitHubMark size={15}/>GitHub Releases</a>
-          <a href={`mailto:${EMAIL}`} title={t.footer.contact}><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.3"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/></svg>{EMAIL}</a>
-        </nav>
-        <p className={s.legal}>© 2026 RimNote · {t.footer.license} · {t.get.meta}</p>
-      </div>
-    </footer>
+    </div>
 
     {chip && <button className={s.chip} style={{ left: chip.x, top: chip.y }} onMouseDown={(e) => e.preventDefault()} onClick={pinSelection}>
       {t.chip} <Keys keys={[...mod, "T"]}/>
     </button>}
-    <button className={`${s.backTop} ${backVisible?s.backTopVisible:""}`} aria-label={locale.startsWith('zh')?'回到顶部':'Back to top'} aria-hidden={!backVisible} tabIndex={backVisible?0:-1} onClick={()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.querySelector<HTMLAnchorElement>('header a')?.focus({preventScroll:true})}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v15"/></svg></button>
   </div>;
 }
