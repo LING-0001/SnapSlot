@@ -68,6 +68,30 @@ A successful compile or browser run does not establish physical-machine behavior
 
 ## Commands
 
+For the Mac App Store variant, run `./scripts/build-macos.sh --app-store` and
+`python3 scripts/check-macos-app-store.py`. This creates an ad-hoc signed sandbox
+app in `artifacts/macos-app-store`, separate from the direct-distribution build.
+Run its executable with `--smoke-test` and an output directory inside
+`~/Library/Containers/app.snapslot.desktop/Data/tmp/` so the test itself obeys the
+sandbox. The checks cover real WKWebView rendering, local Vision OCR, explicit
+copied-text collection, Services pasteboard input, file-promise payloads, offline
+privacy, editable shortcuts and the absence of an external updater.
+
+Also test Finder and another app as real drag recipients, a real Services-menu
+invocation, top-edge reveal, multi-monitor use and launch at login on a signed
+TestFlight build. A direct call to a file-promise delegate or Services method does
+not prove the cross-app system interaction, and ad-hoc smoke success does not
+prove the App Store signing, installation or review workflow.
+
+2026-12-01 local verification: the arm64 sandbox bundle passed 79 real
+AppKit/WKWebView smoke assertions, including generated-image Vision OCR; all 35
+NativeUI browser cases passed. The six public policy routes passed static-export
+preview checks at 1280×900 and 390×844. Profile/certificate rejection tests and
+the bundle API/entitlement boundary check passed. Intel runtime, real Services
+menu invocation, cross-app drag recipients, login launch and App Store signed
+installation remain unverified. The website build still reports an existing
+Next.js security advisory; dependencies were not upgraded as part of this change.
+
 ```sh
 npm ci --prefix apps/website
 npm run build --prefix apps/website

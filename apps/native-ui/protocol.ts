@@ -68,7 +68,8 @@ export type Command =
         | "closePreview"
         | "beginCompose"
         | "endCompose"
-        | "checkUpdates";
+        | "checkUpdates"
+        | "openPrivacy";
     }
   | { type: "copy" | "remove" | "drag" | "preview" | "ocr" | "float" | "closeFloat" | "moveFloat"; id: string }
   | { type: "collectText" | "dragText" | "createText" | "copyText"; text: string }

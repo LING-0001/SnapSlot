@@ -1,6 +1,8 @@
 import type { Locale } from "../website/lib/locales";
 
 export type NativeCopy = {
+  collectCopiedText: string;
+  collectCopiedTextHint: string;
   quickNote: string;
   quickNotePlaceholder: string;
   save: string;
@@ -33,6 +35,8 @@ export type NativeCopy = {
 
 export const nativeCopy: Record<Locale, NativeCopy> = {
   "zh-Hans": {
+    collectCopiedText: "收取已复制文字",
+    collectCopiedTextHint: "先复制文字，再按快捷键收为便签。",
     quickNote: "记一句",
     quickNotePlaceholder: "写下临时想法…（⌘/Ctrl + Enter 保存）",
     save: "保存",
@@ -63,6 +67,8 @@ export const nativeCopy: Record<Locale, NativeCopy> = {
     updateFailed: "检查失败，请稍后重试",
   },
   "zh-Hant": {
+    collectCopiedText: "收取已複製文字",
+    collectCopiedTextHint: "先複製文字，再按快捷鍵收為便箋。",
     quickNote: "記一句",
     quickNotePlaceholder: "寫下臨時想法…（⌘/Ctrl + Enter 儲存）",
     save: "儲存",
@@ -93,6 +99,8 @@ export const nativeCopy: Record<Locale, NativeCopy> = {
     updateFailed: "檢查失敗，請稍後重試",
   },
   en: {
+    collectCopiedText: "Collect copied text",
+    collectCopiedTextHint: "Copy text first, then use this shortcut to collect it.",
     quickNote: "Quick note",
     quickNotePlaceholder: "Jot down a passing thought… (⌘/Ctrl + Enter to save)",
     save: "Save",
@@ -123,6 +131,8 @@ export const nativeCopy: Record<Locale, NativeCopy> = {
     updateFailed: "Couldn’t check for updates",
   },
   ja: {
+    collectCopiedText: "コピーしたテキストを収集",
+    collectCopiedTextHint: "先にテキストをコピーし、このショートカットで付箋にします。",
     quickNote: "ひとことメモ",
     quickNotePlaceholder: "思いついたことを入力…（⌘/Ctrl + Enter で保存）",
     save: "保存",
@@ -153,6 +163,8 @@ export const nativeCopy: Record<Locale, NativeCopy> = {
     updateFailed: "確認できませんでした",
   },
   ko: {
+    collectCopiedText: "복사한 텍스트 수집",
+    collectCopiedTextHint: "먼저 텍스트를 복사한 후 이 단축키로 메모에 추가하세요.",
     quickNote: "빠른 메모",
     quickNotePlaceholder: "떠오른 생각을 적어 보세요… (⌘/Ctrl + Enter로 저장)",
     save: "저장",
@@ -183,6 +195,8 @@ export const nativeCopy: Record<Locale, NativeCopy> = {
     updateFailed: "업데이트를 확인하지 못했어요",
   },
   es: {
+    collectCopiedText: "Recoger texto copiado",
+    collectCopiedTextHint: "Copia el texto y usa este atajo para añadirlo como nota.",
     quickNote: "Nota rápida",
     quickNotePlaceholder: "Anota una idea rápida… (⌘/Ctrl + Enter para guardar)",
     save: "Guardar",

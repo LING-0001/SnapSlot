@@ -20,8 +20,10 @@ import {
 } from "./protocol";
 import { shortcutCopy } from "./shortcut-copy";
 import { nativeCopy } from "./native-copy";
+import privacyCopy from "../website/lib/privacy.json";
 import "./native.css";
 
+declare const __SNAPSLOT_APP_STORE__: boolean;
 const appearances: Appearance[] = ["glass", "paper", "graphite"];
 const openShortcut: Shortcut = { key: "Space", control: true, alt: true, shift: false, meta: false };
 const defaults: AppPreferences = {
@@ -247,7 +249,7 @@ function App() {
         setCount(message.count);
         if (message.version) {
           setVersion(message.version);
-          setUpdateStatus(prev => (prev.currentVersion ? prev : { ...prev, currentVersion: message.version! }));
+          if (!__SNAPSLOT_APP_STORE__) setUpdateStatus(prev => (prev.currentVersion ? prev : { ...prev, currentVersion: message.version! }));
         }
         setFullImages(prev => {
           const keys = Object.keys(prev);
@@ -311,7 +313,7 @@ function App() {
         setShortcutChanges(message.shortcutChanges || []);
         if (message.version) {
           setVersion(message.version);
-          setUpdateStatus(prev => (prev.currentVersion ? prev : { ...prev, currentVersion: message.version! }));
+          if (!__SNAPSLOT_APP_STORE__) setUpdateStatus(prev => (prev.currentVersion ? prev : { ...prev, currentVersion: message.version! }));
         }
       } else if (message.type === "recordingCancelled") {
         recordingReady.current = false;
@@ -346,7 +348,7 @@ function App() {
           ...prev,
           [message.id]: { loading: false, text: message.text, error: message.error },
         }));
-      } else if (message.type === "updateStatus") {
+      } else if (!__SNAPSLOT_APP_STORE__ && message.type === "updateStatus") {
         setUpdateStatus(message.value);
       } else if (message.type === "dropTarget") {
         setDropActive(message.active);
@@ -933,7 +935,8 @@ function App() {
                   ))}
                 </select>
               </label>
-              {shortcutRow("text", a.settings.pinText, preferences.textShortcut)}
+              {shortcutRow("text", __SNAPSLOT_APP_STORE__ ? nc.collectCopiedText : a.settings.pinText, preferences.textShortcut)}
+              {__SNAPSLOT_APP_STORE__ && <p className="native-collection-hint">{nc.collectCopiedTextHint}</p>}
               {shortcutRow("open", a.settings.openNotes, preferences.openShortcut || openShortcut)}
               <div className={s.row} data-settings-row>
                 <span>{fill(a.settings.count, count)}</span>
@@ -941,7 +944,7 @@ function App() {
                   {a.settings.clear}
                 </button>
               </div>
-              <div className={s.row} data-settings-row data-update-row>
+              {!__SNAPSLOT_APP_STORE__ && <div className={s.row} data-settings-row data-update-row>
                 <span>
                   {nc.updates}
                   {updateSubtitle && <small>{updateSubtitle}</small>}
@@ -967,7 +970,9 @@ function App() {
                     </button>
                   )}
                 </span>
-              </div>
+              </div>}
+              {__SNAPSLOT_APP_STORE__ && <div className={s.row} data-settings-row><span>{nc.updates}</span><span>v{version}</span></div>}
+              {platform === "macos" && <div className={s.row} data-settings-row><button type="button" className="native-update-btn" onClick={() => send({ type: "openPrivacy" })}>{privacyCopy[locale].title}</button></div>}
             </div>
           </section>
         ) : (

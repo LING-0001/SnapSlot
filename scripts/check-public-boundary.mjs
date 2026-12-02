@@ -28,7 +28,7 @@ let checked=0;
 for(const file of files){
  if(file==='scripts/check-public-boundary.mjs')continue;
  if(/(^|\/)(\.env(?:\..+)?|credentials\.json|secrets\.json|AccessKey[^/]*)$/.test(file)&&!file.endsWith('.env.example'))throw Error('Private file in public candidate set: '+file);
- if(!/\.(?:ts|tsx|js|mjs|json|yml|yaml|sh|ps1|swift|cs|md|css|html)$/.test(file))continue;
+ if(!/\.(?:ts|tsx|js|mjs|json|yml|yaml|sh|ps1|py|swift|cs|md|css|html|plist|entitlements|xcprivacy|strings)$/.test(file))continue;
  let text;try{text=await readFile(resolve(root,file),'utf8')}catch(error){if(error.code==='ENOENT')continue;throw error}
  assert(!forbidden.test(text),'Private source/API dependency: '+file);assert(!secret.test(text),'Possible credential material: '+file);checked++;
 }

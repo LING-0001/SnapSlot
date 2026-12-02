@@ -50,6 +50,9 @@
 - 多张便签时，在当前便签下方轻量显示“当前位置 / 现有总数”，随选择、收取和删除同步；不增加按钮、不挡便签或消费手势，单张与空会话不显示。
 - 菜单、三种外观、六语言、开机自启及可编辑全局快捷键保持一致；macOS 状态符号与固定小点使用同一模板图，由系统适配菜单栏对比，不用正文色强制染色；关闭自动收取只降低不透明度，入口仍可点击，固定才有小点。Windows 菜单靠真实托盘/鼠标位置弹出并限制在屏幕内。macOS Dock 右键菜单同时提供展开、设置、自动收取和固定操作，勾选取当前状态，与顶部入口复用同一控制逻辑。
 - 客户端更新检查仅允许 `github.com/LING-0001/RimNote` 与 `rimnote.linglinglab.top`；若后续提供 Mac App Store 沙盒版，必须通过条件编译移除应用内更新检查与辅助功能跨应用模拟按键（`AXUIElement` / `CGEvent`）。
+- Mac App Store 版使用 `scripts/build-macos.sh --app-store`：Swift `APP_STORE` 与 NativeUI 构建常量同时隔离官网更新和跨应用辅助功能实现。文字快捷键明确为“收取已复制文字”，另可通过 macOS“服务”显式传入选区；不能把剪贴板文字描述为当前选区。启用沙盒及用户选中文件只读权限，WebKit 的离线资源加载需要网络客户端 entitlement，但界面 CSP 禁止远程连接。官网版原有功能不因此删除。
+- 商店版沿用 Bundle ID，使用系统沙盒容器，不自动迁移或清空官网版偏好与临时会话。切换渠道先退出旧版；同一 Bundle ID 不承诺同时运行。隐私政策由 `apps/website/lib/privacy.json` 同源生成六语言离线页与官网 `/[locale]/privacy/`，偏好与本机计时用途须与 `PrivacyInfo.xcprivacy` 一致。
+- Mac App Store 的正式编译、签名、打包和上传在用户本机完成（商店流程优先于上方官网 Release 的 runner 约定）。证书、私钥、profile、签名配置、审核联系人与未公开送审素材只留本机私有目录，不进入公开仓库、GitHub Secrets、Actions 日志或 artifacts。公开 CI 只做源码编译与无凭据的开发沙盒验证；不创建商店安装包，不触发官网 Release。开发用沙盒 app 不等于商店签名包或审核通过。
 - 已确认图标 PNG 为唯一母版；macOS 图标集与 Windows ICO 都由 scripts/make-icon.swift 从同一母版生成，不能保留独立重绘的旧图标。
 - Windows 托盘从高分辨率 ICO 取图，按实际可见边界适配系统小图标尺寸，保留比例、边缘空间与状态标记，不把应用图标的透明留白再次缩进托盘。
 

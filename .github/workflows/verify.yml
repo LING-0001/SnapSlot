@@ -51,3 +51,18 @@ jobs:
       - run: swift run --package-path apps/macos SnapSlotCoreChecks
       - run: bash scripts/check-macos-hotkeys.sh
       - run: swift build --package-path apps/macos --product SnapSlot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/website/package-lock.json
+      - run: npm ci --prefix apps/website
+      - run: ./scripts/build-macos.sh --app-store
+      - run: python3 scripts/check-macos-app-store.py
+      - name: Run the sandboxed AppKit and WKWebView smoke checks
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          output=os.path.expanduser('~/Library/Containers/app.snapslot.desktop/Data/tmp/rimnote-store-qa')
+          subprocess.run(['artifacts/macos-app-store/RimNote.app/Contents/MacOS/SnapSlot','--smoke-test',output],check=True,timeout=120)
+          PY

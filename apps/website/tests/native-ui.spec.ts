@@ -2,12 +2,20 @@ import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 const origin=process.env.SNAPSLOT_TEST_URL || "http://127.0.0.1:3000";
 const root = path.resolve(__dirname, "../../..");
 const entry = pathToFileURL(process.env.SNAPSLOT_UI_ENTRY || path.join(root, "artifacts/native-ui/index.html")).href;
 const output = process.env.SNAPSLOT_QA_OUTPUT || path.join(root, "artifacts/qa/native-ui");
-test.beforeAll(() => { if (!process.env.SNAPSLOT_UI_ENTRY) execFileSync(process.execPath, [path.join(root, "apps/native-ui/build.mjs")], { stdio: "pipe" }); });
-async function host(page: Page, mode = "rail", count = 8, platform: "macos" | "windows" = "macos") {
+let storeOutput: string;
+test.beforeAll(() => {
+  if (!process.env.SNAPSLOT_UI_ENTRY) execFileSync(process.execPath, [path.join(root, "apps/native-ui/build.mjs")], { stdio: "pipe" });
+  storeOutput = mkdtempSync(path.join(tmpdir(), 'rimnote-store-ui-'));
+  execFileSync(process.execPath, [path.join(root, "apps/native-ui/build.mjs")], {stdio: 'pipe', env: {...process.env, SNAPSLOT_APP_STORE: '1', SNAPSLOT_UI_OUTPUT: storeOutput}});
+});
+test.afterAll(() => { if (storeOutput) rmSync(storeOutput, {recursive: true, force: true}); });
+async function host(page: Page, mode = "rail", count = 8, platform: "macos" | "windows" = "macos", store = false) {
   await page.addInitScript(({ count, platform }) => {
     const w = window as any;
     w.commands = [];
@@ -35,12 +43,52 @@ async function host(page: Page, mode = "rail", count = 8, platform: "macos" | "w
     if (platform === "windows") w.chrome = { ...w.chrome, webview: { postMessage, addEventListener: (_: string, listener: any) => { w.hostListener = listener; }, removeEventListener: () => {} } };
     else w.webkit = { messageHandlers: { snapslot: { postMessage } } };
   }, { count, platform });
-  await page.goto(entry + (mode === "rail" ? "" : `?mode=${mode}`));
+  await page.goto((store ? pathToFileURL(path.join(storeOutput, 'index.html')).href : entry) + (mode === "rail" ? "" : `?mode=${mode}`));
   await expect(page.locator("main")).toHaveAttribute("data-skin", "glass");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== "running"));
 }
 const focused = (page: Page) => page.locator("[data-focus=true]");
+
+test('Mac App Store settings keep editable shortcuts, localized privacy and no external updater', async ({page}) => {
+  await page.setViewportSize({width: 440, height: 780});
+  const requests: string[] = [];
+  page.on('request', request => {if (/^https?:/.test(request.url())) requests.push(request.url());});
+  await host(page, 'preferences', 3, 'macos', true);
+  const copy = {
+    'zh-Hans': ['收取已复制文字', '隐私政策'], 'zh-Hant': ['收取已複製文字', '隱私政策'],
+    en: ['Collect copied text', 'Privacy policy'], ja: ['コピーしたテキストを収集', 'プライバシーポリシー'],
+    ko: ['복사한 텍스트 수집', '개인정보 처리방침'], es: ['Recoger texto copiado', 'Política de privacidad'],
+  };
+  for (const [locale, [label, privacy]] of Object.entries(copy)) {
+    await page.evaluate(locale => {const w=window as any;w.state.locale=locale;w.emit(w.state);}, locale);
+    await expect(page.locator('[data-shortcut-row=text]')).toContainText(label);
+    await expect(page.locator('[data-update-row]')).toHaveCount(0);
+    await expect(page.locator('.native-collection-hint')).toBeVisible();
+    const policy = page.getByRole('button', {name: privacy, exact: true});
+    await policy.click();
+    expect(await page.evaluate(() => (window as any).commands.at(-1).type)).toBe('openPrivacy');
+    const overflow = await page.locator('.native-window').evaluate(element => element.scrollWidth > element.clientWidth + 1);
+    expect(overflow).toBe(false);
+    if (locale === 'zh-Hans') await page.screenshot({path: path.join(output, 'macos-app-store-settings.png')});
+  }
+  await page.locator('[data-shortcut-row=text] button').click();
+  await page.keyboard.press('Control+Alt+Shift+k');
+  expect(await page.evaluate(() => (window as any).commands.some((command: any) => command.type === 'savePreferences' && command.value.textShortcut.key === 'KeyK'))).toBe(true);
+  expect(await page.evaluate(() => (window as any).commands.some((command: any) => command.type === 'checkUpdates'))).toBe(false);
+  expect(requests).toEqual([]);
+});
+
+test('bundled privacy policy is readable offline in all six languages', async ({page}) => {
+  for (const locale of ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es']) {
+    await page.goto(pathToFileURL(path.join(storeOutput, 'privacy', `${locale}.html`)).href);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+    await expect(page.locator('section')).toHaveCount(5);
+    await expect(page.locator('body')).toContainText('e1347605313@gmail.com');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  }
+});
 
 for(const platform of ['macos','windows'] as const){
  test(`${platform}: quiet note index follows selection, arrivals and deletion without covering notes`,async({page})=>{

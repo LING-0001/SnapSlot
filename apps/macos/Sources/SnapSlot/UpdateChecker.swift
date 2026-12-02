@@ -1,3 +1,4 @@
+#if !APP_STORE
 import Foundation
 import SnapSlotCore
 
@@ -46,3 +47,5 @@ enum UpdateChecker {
         }.resume()
     }
 }
+
+#endif

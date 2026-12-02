@@ -57,6 +57,8 @@ final class DropTargetView: NSView {
         var results: [DroppedPayload] = []
         if let urls = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL], !urls.isEmpty {
             for url in urls.prefix(8) {
+                let scoped=url.startAccessingSecurityScopedResource()
+                defer { if scoped {url.stopAccessingSecurityScopedResource()} }
                 guard let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
                       values.isRegularFile == true else { continue }
                 let size = values.fileSize ?? 0

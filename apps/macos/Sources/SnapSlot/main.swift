@@ -103,6 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
     var dropArmed = false
     var dropHovering = false
     var lastDragCount = NSPasteboard(name: .drag).changeCount
+    var privacyWindow: NSWindow?
     var settings: NSWindow?
     var settingsWeb: NativeWebView?
     var trayPanel: NotePanel?
@@ -175,7 +176,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
             preferences=PreferencesStore(url:appData.appendingPathComponent("preferences.json"),legacyCollection:testing || UserDefaults.standard.object(forKey:"collectImages") as? Bool != false)
             if !testing {
                 NSApp.setActivationPolicy(preferences.value.showInDock ? .regular : .accessory)
+                #if !APP_STORE
                 try restoreUpdateHandoff(appData:appData)
+                #endif
             }
             let preferred = UserDefaults.standard.string(forKey:"locale") ?? Locale.preferredLanguages.first ?? "en"
             locale = preferred.hasPrefix("zh") ? (preferred.contains("Hant") || preferred.contains("TW") || preferred.contains("HK") ? "zh-Hant":"zh-Hans") : locales.first(where:{preferred.hasPrefix($0)}) ?? "en"
@@ -197,6 +200,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
             // Create the menu-bar entry independently of clipboard intake and
             // WebKit readiness. A failed secondary feature must not remove it.
             setupMenu()
+            #if APP_STORE
+            NSApp.servicesProvider=self
+            #endif
             DispatchQueue.main.asyncAfter(deadline:.now()+1) { [weak self] in self?.writeStartupDiagnostics() }
             if testing {DispatchQueue.main.asyncAfter(deadline:.now()+15){if !self.smokeStarted {self.fatal(StoreError.invalidConfiguration("Offline interface did not initialize"))}}}
             if testing { seed();reveal(focus:false) } else {
@@ -216,6 +222,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
     func makeWebView(mode:String) -> NativeWebView {
         let configuration=WKWebViewConfiguration()
         configuration.userContentController.add(self,name:"snapslot")
+        if testing {configuration.userContentController.addUserScript(WKUserScript(source:"addEventListener('error',e=>webkit.messageHandlers.snapslot.postMessage({type:'uiError',message:e.message}));addEventListener('unhandledrejection',e=>webkit.messageHandlers.snapslot.postMessage({type:'uiError',message:String(e.reason)}));",injectionTime:.atDocumentStart,forMainFrameOnly:true))}
         let view=NativeWebView(frame:.zero,configuration:configuration)
         view.navigationDelegate=self;view.uiDelegate=self
         view.setValue(false,forKey:"drawsBackground");view.underPageBackgroundColor = .clear
@@ -523,6 +530,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         if cancelled,let settingsWeb {send(["type":"recordingCancelled"],to:settingsWeb)}
         do {try savePreferences(preferences.value)}catch{recordingShortcut=false;shortcutRecording.end();self.error(error)}
     }
+    #if !APP_STORE
     func restoreUpdateHandoff(appData:URL,from supplied:String?=nil) throws {
         guard let path=supplied ?? argument("--restore-session") else{return}
         let directory=URL(fileURLWithPath:path,isDirectory:true).resolvingSymlinksInPath()
@@ -540,6 +548,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         // Retain a recovery copy until the updated app exits normally.
         restoredHandoff=directory
     }
+    #endif
     func startPointerObservation() {
         globalMonitor=NSEvent.addGlobalMonitorForEvents(matching:[.mouseMoved,.leftMouseDragged,.rightMouseDragged,.leftMouseDown,.rightMouseDown,.leftMouseUp]){ [weak self] event in
             if event.type == .leftMouseUp { self?.disarmDropTarget() }
@@ -673,6 +682,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
               let value=message.body as? [String:Any],let type=value["type"] as? String else{return}
         do {
             switch type {
+            case "uiError":
+                if testing {fatal(StoreError.invalidConfiguration(value["message"] as? String ?? "Offline UI failed"))}
             case "ready":
                 readyViews.insert(ObjectIdentifier(view));sentItems[ObjectIdentifier(view)]=[]
                 if let fid=floatID(for:view) { sendFloatNote(id:fid);return }
@@ -741,6 +752,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
                 if let id=value["id"] as? String,let delta=value["delta"] as? Double,delta.isFinite { resizeFloat(id:id,delta:delta) }
             case "setFloatOpacity":
                 if let id=value["id"] as? String,let opacity=value["opacity"] as? Double,opacity.isFinite { setFloatOpacity(id:id,opacity:opacity) }
+            case "openPrivacy":
+                if view===settingsWeb {openPrivacy()}
+            #if !APP_STORE
             case "checkUpdates":
                 if view===settingsWeb {
                     if testing {
@@ -760,6 +774,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
                 if let raw=value["url"] as? String,let url=UpdateChecker.isAllowedExternalURL(raw),!testing {
                     NSWorkspace.shared.open(url)
                 }
+            #endif
             case "pin":pinNotes()
             case "unpin":collapse()
             case "openPreferences":closeTray();openSettings(mode:"preferences")
@@ -804,8 +819,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
     }
     func beginDrag(_ item:InboxItem) throws {
         guard let event=lastMouse else{return}
+        #if APP_STORE
+        let writer=NoteFilePromise(item:item)
+        #else
         let writer=NSPasteboardItem();writer.setString(item.fileURL.absoluteString,forType:.fileURL)
         if let text=item.text {writer.setString(text,forType:.string)}
+        #endif
         let draggingItem=NSDraggingItem(pasteboardWriter:writer)
         let image=NSImage(contentsOf:item.fileURL) ?? NSImage(systemSymbolName:"doc.text",accessibilityDescription:item.title)!
         let point=web.convert(event.locationInWindow,from:nil)
@@ -829,6 +848,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
     }
     func collectSelectedText() {
         guard !collectingText else{return}
+        #if APP_STORE
+        // This action is labelled as collecting copied text in the store UI.
+        collectCopiedText()
+        #else
         if NSWorkspace.shared.frontmostApplication?.processIdentifier==ProcessInfo.processInfo.processIdentifier {
             web.evaluateJavaScript("window.getSelection().toString()") {[weak self] value,_ in if let text=value as? String,!text.isEmpty {self?.pinSelection(text)}};return
         }
@@ -872,6 +895,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
             }
             selectionError(label("err.noTextCopied","没有收到选中文字，请先选中需要的文字再试一次。"))
         }
+        #endif
     }
     func pinSelection(_ text:String) {
         do {
@@ -941,6 +965,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         if let settingsWeb {readyViews.remove(ObjectIdentifier(settingsWeb));sentItems.removeValue(forKey:ObjectIdentifier(settingsWeb));settingsWeb.configuration.userContentController.removeScriptMessageHandler(forName:"snapslot")}
         settingsWeb=nil;settings=nil;settingsMode="";previousApplication?.activate(options:[]);scheduleDismiss()
     }
+    func webView(_ webView:WKWebView,didFailProvisionalNavigation navigation:WKNavigation!,withError error:Error) {if testing {fatal(error)}}
+    func webView(_ webView:WKWebView,didFail navigation:WKNavigation!,withError error:Error) {if testing {fatal(error)}}
     func webViewWebContentProcessDidTerminate(_ webView:WKWebView) {readyViews.remove(ObjectIdentifier(webView));sentItems.removeValue(forKey:ObjectIdentifier(webView));webView.reload()}
     func webView(_ webView:WKWebView,decidePolicyFor navigationAction:WKNavigationAction,decisionHandler:@escaping (WKNavigationActionPolicy)->Void) {
         guard let url=navigationAction.request.url,url.isFileURL,url.standardizedFileURL.path.hasPrefix(uiRoot.standardizedFileURL.path+"/") else{decisionHandler(.cancel);return};decisionHandler(.allow)
@@ -1308,8 +1334,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
                 try await snapshot(web,to:directory.appendingPathComponent("macos-notes-glass.png"))
                 openSettings(mode:"preferences");let settingsView=try await waitForSettings()
                 try await Task.sleep(nanoseconds:350_000_000)
-                let controls=try await settingsView.evaluateJavaScript("document.querySelectorAll('[role=switch]').length===4 && document.querySelectorAll('[data-swatch]').length===3 && document.querySelectorAll('select option').length===6 && !!document.querySelector('[data-update-row]')") as? Bool
-                try check(controls==true && settings!.frame.width==420,"Compact website settings expose four macOS switches, three appearances, six languages and update check")
+                #if APP_STORE
+                let updateRequirement="!document.querySelector('[data-update-row]')"
+                #else
+                let updateRequirement="!!document.querySelector('[data-update-row]')"
+                #endif
+                let controls=try await settingsView.evaluateJavaScript("document.querySelectorAll('[role=switch]').length===4 && document.querySelectorAll('[data-swatch]').length===3 && document.querySelectorAll('select option').length===6 && ("+updateRequirement+")") as? Bool
+                try check(controls==true && settings!.frame.width==420,"Settings expose four macOS switches, three appearances, six languages and distribution-appropriate updates")
                 try check(settings!.level.rawValue>panel.level.rawValue,"Foreground Settings stays above the pinned note panel")
                 try check(settingsView.layer?.masksToBounds==true && (settings!.contentView as? NSVisualEffectView)?.maskImage != nil,"Settings clips both web content and native material to the rounded window")
                 let originalSettings=settings!
@@ -1502,6 +1533,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
                 _ = try await web.evaluateJavaScript("dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))")
                 try await Task.sleep(nanoseconds:150_000_000)
                 try check(!composing,"Escape closes the Quick Note composer")
+                #if APP_STORE
+                checks += try await checkAppStore()
+                #endif
                 checks += try checkHotKeyTransaction()
                 try (checks.joined(separator:"\n")+"\n").write(to:directory.appendingPathComponent("macos-smoke.txt"),atomically:true,encoding:.utf8)
                 if CommandLine.arguments.contains("--keep-open") {reveal(focus:false);pinNotes()}else{NSApp.terminate(nil)}

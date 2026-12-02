@@ -1,4 +1,10 @@
 /* RimNote · Obsidian Frosted Glass + Electric Lime Flagship Theme */
+.ss-privacy { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 64px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+.ss-privacy > a { display: inline-flex; align-items: center; min-height: 44px; color: #a6f022; }
+.ss-privacy a:focus-visible { outline: 2px solid #a6f022; outline-offset: 4px; }
+.ss-privacy h1 { margin: 24px 0 16px; font-size: clamp(28px, 5vw, 40px); line-height: 1.3; }
+.ss-privacy h2 { margin: 28px 0 8px; font-size: 20px; }
+.ss-privacy p { color: #d4d4d8; }
 .ss-site {
   --ss-bg: #09090b;
   --ss-surface: #121317;

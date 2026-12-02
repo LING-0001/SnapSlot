@@ -1,0 +1,164 @@
+{
+  "zh-Hans": {
+    "title": "隐私政策",
+    "back": "返回边签",
+    "intro": "本政策适用于边签 · RimNote 的 macOS 和 Windows 客户端。",
+    "sections": [
+      [
+        "便签与剪贴板",
+        "便签、图片与离线 OCR 在本机处理，不上传便签内容，不主动截屏，不设账号，也不使用广告或行为跟踪。开启自动收取后，App 会检查剪贴板变化并读取新复制的图片。"
+      ],
+      [
+        "文字收取",
+        "Mac App Store 版只在你主动操作时收取已复制的文字、拖入的内容、新建文字或系统“服务”传来的选区；不会通过辅助功能读取其他应用。官网版可在你触发快捷键并授权后读取允许复制的选区。普通复制文字不会自动新增便签。"
+      ],
+      [
+        "临时会话",
+        "最多保留 30 张便签，满额移除最早一张。正常退出清理会话；移除便签后，拖放用临时文件可能保留至退出。崩溃或删除失败时不能保证立即清除，不应将本应用作为长期备份。外观、语言及快捷键等偏好保存在本机。"
+      ],
+      [
+        "网络与内容导出",
+        "Mac App Store 版不包含 GitHub 更新检查；官网版仅在你手动检查更新时请求 GitHub Releases。你主动拖出、复制或粘贴到其他应用的内容由接收方处理；主动访问支持网站或发送邮件时，浏览器或邮件服务按各自政策处理数据。"
+      ],
+      [
+        "联系",
+        "隐私相关问题请联系 e1347605313@gmail.com。"
+      ]
+    ]
+  },
+  "zh-Hant": {
+    "title": "隱私政策",
+    "back": "返回邊籤",
+    "intro": "本政策適用於邊籤 · RimNote 的 macOS 和 Windows 用戶端。",
+    "sections": [
+      [
+        "便箋與剪貼簿",
+        "便箋、圖片及離線 OCR 在本機處理，不上傳便箋內容，不主動擷取螢幕，不設帳號，也不使用廣告或行為追蹤。開啟自動收取後，App 會檢查剪貼簿變化並讀取新複製的圖片。"
+      ],
+      [
+        "文字收取",
+        "Mac App Store 版僅在你主動操作時收取已複製文字、拖入內容、新建文字或系統「服務」傳來的選取文字；不會透過輔助使用讀取其他 App。官網版可在你觸發快捷鍵並授權後讀取允許複製的選取文字。一般複製文字不會自動新增便箋。"
+      ],
+      [
+        "暫時工作階段",
+        "最多保留 30 張便箋，滿額移除最早一張。正常結束會清理工作階段；移除便箋後，拖放用暫存檔可能保留至結束。當機或刪除失敗時無法保證立即清除，不適合作為長期備份。外觀、語言及快捷鍵等偏好儲存在本機。"
+      ],
+      [
+        "網路與內容匯出",
+        "Mac App Store 版不包含 GitHub 更新檢查；官網版僅在你手動檢查更新時請求 GitHub Releases。主動拖出、複製或貼到其他 App 的內容由接收方處理；開啟支援網站或傳送郵件時，瀏覽器與郵件服務依各自政策處理資料。"
+      ],
+      [
+        "聯絡",
+        "隱私問題請聯絡 e1347605313@gmail.com。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Privacy policy",
+    "back": "Back to RimNote",
+    "intro": "This policy covers the RimNote clients for macOS and Windows.",
+    "sections": [
+      [
+        "Notes and clipboard",
+        "Notes, images and offline OCR are processed on your device. RimNote does not upload note content, initiate screen capture, require an account, or use advertising or behavioral tracking. When automatic collection is enabled, it checks clipboard changes and reads newly copied images."
+      ],
+      [
+        "Collecting text",
+        "The Mac App Store edition collects copied text, dropped content, new notes or a selection provided through macOS Services only when you request it. It does not use Accessibility to read other apps. The website edition can read copyable selections after you invoke the shortcut and grant access. Copying ordinary text alone does not add a note."
+      ],
+      [
+        "Temporary sessions",
+        "A session holds up to 30 notes and removes the oldest when full. Normal exit clears the session. Files used for dragging may remain until exit after a note is removed. Crashes or deletion failures can delay cleanup; this is not a permanent backup. Appearance, language and shortcut preferences are stored locally."
+      ],
+      [
+        "Network and exports",
+        "The Mac App Store edition has no GitHub update checker. The website edition contacts GitHub Releases only when you manually check for updates. Content you drag, copy or paste into other apps is handled by those recipients. If you open a support website or send email, your browser or email service handles that activity under its own policies."
+      ],
+      [
+        "Contact",
+        "For privacy questions, contact e1347605313@gmail.com."
+      ]
+    ]
+  },
+  "ja": {
+    "title": "プライバシーポリシー",
+    "back": "RimNote に戻る",
+    "intro": "本ポリシーは macOS・Windows 版 RimNote に適用されます。",
+    "sections": [
+      [
+        "付箋とクリップボード",
+        "付箋、画像、オフライン OCR は端末内で処理されます。付箋を送信せず、自動撮影、アカウント、広告や行動追跡はありません。自動収集が有効な間、クリップボードの変更を確認し、新たにコピーされた画像を読み取ります。"
+      ],
+      [
+        "テキストの収集",
+        "Mac App Store 版は、明示的な操作時にコピー済みのテキスト、ドロップ、新規付箋、macOS のサービスが渡す選択範囲を収集します。アクセシビリティで他の App を読み取りません。Web 配布版は許可とショートカット操作でコピー可能な選択範囲を読み取れます。通常のコピーだけで付箋を追加することはありません。"
+      ],
+      [
+        "一時的なセッション",
+        "最大 30 枚で、上限では最も古い付箋を削除します。正常終了時にセッションを消去します。ドラッグ用の一時ファイルは付箋削除後も終了まで残る場合があります。異常終了や削除失敗による即時消去は保証されず、長期保存には適しません。外観、言語、ショートカット設定は端末に保存します。"
+      ],
+      [
+        "通信と書き出し",
+        "Mac App Store 版に GitHub 更新確認はありません。Web 配布版は手動の更新確認時のみ GitHub Releases に接続します。他の App にドラッグ、コピー、貼り付けした内容は受信側が処理します。サポートサイトやメールはブラウザ・メールサービスのポリシーに従います。"
+      ],
+      [
+        "お問い合わせ",
+        "プライバシーに関するお問い合わせ先：e1347605313@gmail.com。"
+      ]
+    ]
+  },
+  "ko": {
+    "title": "개인정보 처리방침",
+    "back": "RimNote로 돌아가기",
+    "intro": "이 방침은 macOS 및 Windows용 RimNote에 적용됩니다.",
+    "sections": [
+      [
+        "메모와 클립보드",
+        "메모, 이미지, 오프라인 OCR은 기기에서 처리됩니다. 메모 업로드, 자동 화면 캡처, 계정, 광고 및 행동 추적 기능은 없습니다. 자동 수집을 켜면 클립보드 변경을 확인하고 새로 복사된 이미지를 읽습니다."
+      ],
+      [
+        "텍스트 수집",
+        "Mac App Store 버전은 사용자가 요청할 때 복사한 텍스트, 드롭한 내용, 새 메모 또는 macOS 서비스가 전달한 선택 영역을 수집합니다. 손쉬운 사용 기능으로 다른 앱을 읽지 않습니다. 웹사이트 배포 버전은 권한을 부여하고 단축키를 누르면 복사 가능한 선택 영역을 읽을 수 있습니다. 일반적인 텍스트 복사만으로 메모가 추가되지는 않습니다."
+      ],
+      [
+        "임시 세션",
+        "최대 30개이며 가득 차면 가장 오래된 메모를 제거합니다. 정상 종료 시 세션을 지웁니다. 드래그용 임시 파일은 메모 제거 후 종료할 때까지 남을 수 있습니다. 충돌이나 삭제 실패 시 즉시 삭제를 보장하지 않으므로 장기 백업용으로 사용하지 마세요. 외관, 언어 및 단축키 설정은 기기에 저장됩니다."
+      ],
+      [
+        "네트워크와 내보내기",
+        "Mac App Store 버전에는 GitHub 업데이트 확인이 없습니다. 웹사이트 버전은 수동으로 업데이트를 확인할 때만 GitHub Releases에 접속합니다. 다른 앱으로 드래그, 복사 또는 붙여넣은 내용은 수신 앱이 처리합니다. 지원 웹사이트나 이메일을 이용하면 브라우저나 이메일 서비스의 정책이 적용됩니다."
+      ],
+      [
+        "문의",
+        "개인정보 문의: e1347605313@gmail.com."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Política de privacidad",
+    "back": "Volver a RimNote",
+    "intro": "Esta política se aplica a RimNote para macOS y Windows.",
+    "sections": [
+      [
+        "Notas y portapapeles",
+        "Las notas, imágenes y el OCR sin conexión se procesan en tu dispositivo. RimNote no sube el contenido de las notas, inicia capturas de pantalla, exige cuentas ni utiliza publicidad o seguimiento del comportamiento. Con la recogida automática activada, comprueba los cambios del portapapeles y lee las imágenes recién copiadas."
+      ],
+      [
+        "Recoger texto",
+        "La edición de Mac App Store recoge texto copiado, contenido arrastrado, notas nuevas o selecciones enviadas mediante Servicios de macOS cuando lo solicitas. No usa Accesibilidad para leer otras apps. La edición del sitio web puede leer selecciones copiables al pulsar el atajo y conceder acceso. Copiar texto sin más no añade una nota."
+      ],
+      [
+        "Sesiones temporales",
+        "Cada sesión admite 30 notas; al llenarse se elimina la más antigua. Al salir normalmente se borra la sesión. Los archivos de arrastre pueden quedar hasta salir aunque elimines una nota. Un cierre inesperado o un error de borrado puede retrasar la limpieza; no es una copia de seguridad permanente. La apariencia, el idioma y los atajos se guardan localmente."
+      ],
+      [
+        "Red y exportación",
+        "La edición de Mac App Store no incluye el comprobador de actualizaciones de GitHub. La edición del sitio web solo contacta con GitHub Releases al comprobar actualizaciones manualmente. El contenido arrastrado, copiado o pegado en otras apps queda sujeto al tratamiento de sus destinatarios. Si abres el sitio de soporte o envías un correo, se aplican las políticas de tu navegador o servicio de correo."
+      ],
+      [
+        "Contacto",
+        "Para consultas de privacidad: e1347605313@gmail.com."
+      ]
+    ]
+  }
+}

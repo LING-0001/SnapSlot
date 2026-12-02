@@ -3,6 +3,7 @@
 html, body, #root { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
 body { user-select: none; -webkit-user-select: none; }
 .native-page { width: 100%; height: 100%; background: transparent; }
+.native-collection-hint { margin: 3px 12px 8px; color: #b4b4bd; font-size: 12px; line-height: 1.5; }
 .native-page .native-surface { --top: 0px; width: 100%; height: 100%; min-height: 0; margin: 0; border-radius: 0; box-shadow: none; background: transparent; }
 .native-page .native-window { position: relative; inset: auto; width: 420px; height: fit-content; max-height: 100%; margin: 0; translate: none; box-shadow: none; animation: none; display: flex; flex-direction: column; }
 .native-page .native-surface .native-menu { inset: 0; min-width: 0; margin: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); border-radius: 12px; }

@@ -15,6 +15,7 @@ playwright-report/
 *.user
 *.suo
 .vs/
+.idea/
 *.pfx
 *.p12
 *.pem

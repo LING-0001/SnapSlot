@@ -30,7 +30,9 @@
     "err.ocrEmpty": "No text found in this image.",
     "err.ocrFailed": "Could not recognize text in this image.",
     "err.launchAtLogin": "Could not update launch-at-login setting.",
-    "err.updateFailed": "Could not check for updates."
+    "err.updateFailed": "Could not check for updates.",
+    "err.copyTextFirst": "Copy some text first, then use the shortcut to collect it.",
+    "privacy.title": "Privacy policy"
   },
   "zh-Hans": {
     "Quit SnapSlot": "退出边签",
@@ -63,7 +65,9 @@
     "err.ocrEmpty": "图片中未识别到文字。",
     "err.ocrFailed": "文字识别失败，请稍后重试。",
     "err.launchAtLogin": "无法更新开机自启设置。",
-    "err.updateFailed": "检查更新失败，请稍后重试。"
+    "err.updateFailed": "检查更新失败，请稍后重试。",
+    "err.copyTextFirst": "请先复制文字，再按快捷键收取。",
+    "privacy.title": "隐私政策"
   },
   "zh-Hant": {
     "Quit SnapSlot": "結束邊籤",
@@ -96,7 +100,9 @@
     "err.ocrEmpty": "圖片中未辨識到文字。",
     "err.ocrFailed": "文字辨識失敗，請稍後再試。",
     "err.launchAtLogin": "無法更新開機自動啟動設定。",
-    "err.updateFailed": "無法檢查更新，請稍後再試。"
+    "err.updateFailed": "無法檢查更新，請稍後再試。",
+    "err.copyTextFirst": "請先複製文字，再按快捷鍵收取。",
+    "privacy.title": "隱私政策"
   },
   "ja": {
     "Quit SnapSlot": "RimNote を終了",
@@ -129,7 +135,9 @@
     "err.ocrEmpty": "画像から文字が見つかりませんでした。",
     "err.ocrFailed": "文字認識に失敗しました。",
     "err.launchAtLogin": "ログイン時起動の設定を更新できませんでした。",
-    "err.updateFailed": "アップデートを確認できませんでした。"
+    "err.updateFailed": "アップデートを確認できませんでした。",
+    "err.copyTextFirst": "先にテキストをコピーしてから、ショートカットで収集してください。",
+    "privacy.title": "プライバシーポリシー"
   },
   "ko": {
     "Quit SnapSlot": "RimNote 종료",
@@ -162,7 +170,9 @@
     "err.ocrEmpty": "이미지에서 텍스트를 찾지 못했습니다.",
     "err.ocrFailed": "텍스트 인식에 실패했습니다.",
     "err.launchAtLogin": "로그인 시 자동 실행 설정을 변경할 수 없습니다.",
-    "err.updateFailed": "업데이트를 확인할 수 없습니다."
+    "err.updateFailed": "업데이트를 확인할 수 없습니다.",
+    "err.copyTextFirst": "먼저 텍스트를 복사한 후 단축키로 수집하세요.",
+    "privacy.title": "개인정보 처리방침"
   },
   "es": {
     "Quit SnapSlot": "Salir de RimNote",
@@ -195,6 +205,8 @@
     "err.ocrEmpty": "No se encontró texto en esta imagen.",
     "err.ocrFailed": "No se pudo reconocer el texto de la imagen.",
     "err.launchAtLogin": "No se pudo actualizar el inicio automático.",
-    "err.updateFailed": "No se pudieron comprobar las actualizaciones."
+    "err.updateFailed": "No se pudieron comprobar las actualizaciones.",
+    "err.copyTextFirst": "Copia primero el texto y después usa el atajo para recogerlo.",
+    "privacy.title": "Política de privacidad"
   }
 }

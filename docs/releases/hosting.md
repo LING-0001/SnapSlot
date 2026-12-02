@@ -2,6 +2,27 @@
 
 日常在 `main` 开发和推送。`Verify SnapSlot` 运行源码版本、网站、原生界面及两端编译检查，不生成正式安装包，不创建 Release。
 
+## Mac App Store 构建
+
+官网发行与商店发行共用源码，通过编译配置区分，不改 Bundle ID。商店版不能读取其他应用的辅助功能选区或模拟复制按键；文字快捷键改为“收取已复制文字”，另可通过系统“服务”显式传入选区。原有图片收取、新建/编辑、离线 OCR、悬浮窗和拖放继续保留，实际跨应用行为须由商店签名构建验收。
+
+本地开发验证（不是正式商店包）：
+
+```sh
+./scripts/build-macos.sh --app-store
+python3 scripts/check-macos-app-store.py
+```
+
+产物为 `artifacts/macos-app-store/RimNote.app`，采用开发用 ad-hoc 签名并启用沙盒。Swift 的 `APP_STORE` 和 NativeUI 构建常量必须一起使用；脚本会同步设置。沙盒文件访问仅开放用户选中文件只读，WKWebView 加载离线资源需要网络客户端 entitlement；UI 的 CSP 禁止远程连接。商店版不包含 GitHub 更新检查，由 App Store 更新。沿用 Bundle ID，切换发行渠道先退出旧版；不自动迁移或清空官网版数据，也不承诺同时运行。
+
+正式商店包在用户本机编译、签名和打包。证书、私钥、profile、签名配置、审核联系人及未公开送审素材只保存在本机私有目录；不写入公开仓库、GitHub Secrets、Actions 日志或 artifacts。公开 CI 只验证源码和无凭据的开发沙盒包，不承担商店签名或上传。
+
+本机流程仍须核验 profile 的有效期、团队与显式 App ID，以及应用和安装器身份。官网 Developer ID 证书不能替代 Mac App Distribution / Mac Installer Distribution。商店包不走官网公证流程，也不创建 GitHub Release。商店签名工具与个人配置由本机私有运维入口维护。下载的 profile 只复制内容字节；签名前清除构建副本中的 `com.apple.quarantine`，打包后展开 PKG 再检查全部文件，防止触发 ITMS-91109。不修改原始下载文件的隔离属性。
+
+用 Transporter 上传 PKG 后，在 App Store Connect 选择 macOS 构建，填写价格/地区、年龄分级、出口合规、隐私声明、支持链接和真实截图。隐私政策源码与离线政策同源，公开地址为 `https://rimnote.linglinglab.top/zh-Hans/privacy/`（其他五语言同路径）；必须先部署并确认该 URL 可访问，不能将仅有源码的页面视为已上线。
+
+审核备注说明菜单栏入口、顶部停留展开、快捷键“先复制后收取”、macOS Services、正常退出清理临时会话与离线 OCR。先用 TestFlight 验证真实安装、拖放、Services 菜单、全局快捷键、多屏和自启，再送审。现有版本号不会因这项改造自动提升。
+
 ## 明确要求发布时
 
 用户说“推送到 release 分支”或“releasev1.2.0”后：

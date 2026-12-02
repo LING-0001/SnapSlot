@@ -47,6 +47,12 @@ Mac local builds keep only `artifacts/macos/SnapSlot.app`; `--archive` keeps onl
 ZIP for CI. Windows local builds keep one runtime directory; `-Archive` keeps one ZIP.
 Windows packages include the runtime and NativeUI beside the exe.
 
+`SNAPSLOT_APP_STORE=1` builds the Mac App Store UI: the text shortcut is explicitly
+labelled Collect copied text, while the external updater is removed at build time.
+Use the matching Swift `APP_STORE` build via `scripts/build-macos.sh --app-store`;
+do not mix the two UI/host variants. Both Mac variants can open the bundled,
+six-language offline privacy policy generated from `apps/website/lib/privacy.json`.
+
 Inter Tight and Noto Sans SC are shared from `apps/website/assets/fonts` and bundled with SIL Open Font Licenses. No installed
 client needs a website server or requests remote fonts. Browser parity and native
 acceptance procedures are in `docs/native-testing.md`.
