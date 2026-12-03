@@ -1,10 +1,4 @@
 /* RimNote · Obsidian Frosted Glass + Electric Lime Flagship Theme */
-.ss-privacy { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 64px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
-.ss-privacy > a { display: inline-flex; align-items: center; min-height: 44px; color: #a6f022; }
-.ss-privacy a:focus-visible { outline: 2px solid #a6f022; outline-offset: 4px; }
-.ss-privacy h1 { margin: 24px 0 16px; font-size: clamp(28px, 5vw, 40px); line-height: 1.3; }
-.ss-privacy h2 { margin: 28px 0 8px; font-size: 20px; }
-.ss-privacy p { color: #d4d4d8; }
 .ss-site {
   --ss-bg: #09090b;
   --ss-surface: #121317;
@@ -413,49 +407,90 @@
 /* Footer */
 .ss-site .ll-footer {
   margin-top: 72px;
-  padding: 28px 0 40px;
+  padding: 26px 0 calc(36px + env(safe-area-inset-bottom));
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 16px 24px;
   border-top: 1px solid var(--ss-line);
   color: var(--ss-muted);
   font-size: 13px;
 }
 
-.ss-site .ll-footer .ll-brand {
+.ss-footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ss-ink);
 }
 
-.ss-site .ll-footer p {
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 8px 0 0;
+.ss-footer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
 }
 
-.ss-footer-links {
+.ss-footer-brand-meta {
   display: flex;
-  gap: 24px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.ss-footer-brand-meta strong {
+  color: var(--ss-ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ss-footer-brand-meta span {
+  font-size: 12.5px;
+  color: var(--ss-muted);
+}
+
+.ss-site .ss-footer-links {
+  display: flex;
+  gap: 4px 22px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
 }
 
-.ss-footer-links > a {
+.ss-site .ss-footer-links > a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
+  color: var(--ss-muted);
   transition: color var(--duration-quick) var(--ease-smooth-out);
 }
 
-.ss-footer-links > a:hover {
+.ss-site .ss-footer-links > a:hover {
   color: var(--ss-ink);
+}
+
+.ss-site .ss-footer-links > a.ss-footer-home {
+  color: rgba(247, 246, 243, 0.88);
+  font-weight: 500;
+}
+
+.ss-site .ss-footer-links > a.ss-footer-home:hover {
+  color: var(--ss-accent);
+}
+
+.ss-ext-arrow {
+  font-size: 11px;
+  opacity: 0.72;
+  transition:
+    transform var(--duration-quick) var(--ease-smooth-out),
+    opacity var(--duration-quick) var(--ease-smooth-out);
+}
+
+.ss-footer-home:hover .ss-ext-arrow {
+  transform: translate(1.5px, -1.5px);
+  opacity: 1;
 }
 
 /* Floating Back-to-Top */
@@ -541,21 +576,24 @@
   }
 }
 
+@media (max-width: 720px) {
+  .ss-site .ll-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .ss-site .ss-footer-links {
+    justify-content: flex-start;
+    gap: 2px 18px;
+  }
+}
+
 @media (max-width: 540px) {
   .ss-site .ll-shell {
     width: calc(100% - 32px);
   }
   .ss-site .ss-nav-scenes {
     display: none !important;
-  }
-  .ss-site .ll-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-bottom: calc(80px + env(safe-area-inset-bottom));
-  }
-  .ss-footer-links {
-    justify-content: flex-start;
-    gap: 16px;
   }
 }
 

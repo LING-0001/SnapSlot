@@ -1,10 +1,10 @@
 {
   "@linglinglab/web-ui": {
     "name": "@linglinglab/web-ui",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "visibility": "public",
-    "filename": "linglinglab-web-ui-1.3.1.tgz",
-    "sha256": "1d616573494923f0ad289d6df478337c2ec549a93e3cbba55367b1e37b4ebba3",
+    "filename": "linglinglab-web-ui-1.4.0.tgz",
+    "sha256": "e2a0084e2a922f36017c9e95269d0467fdab00d250158108e901931cfedee2a0",
     "files": [
       "LICENSE",
       "back-to-top.css",
@@ -14,6 +14,8 @@
       "foundation.css",
       "language-menu.css",
       "language-menu.tsx",
+      "legal-document.css",
+      "legal-document.tsx",
       "package.json",
       "showcase-icons.tsx",
       "showcase.css",
